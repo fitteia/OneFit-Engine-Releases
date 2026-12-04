@@ -13,7 +13,7 @@ cask "ofe-gui" do
   homepage "https://github.com/fitteia/OneFit-Engine-Releases"
 
   depends_on formula: "fitteia/ofe/onefite-go-gui"
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "OFE-GUI.app"
 
