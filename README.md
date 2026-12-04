@@ -1,10 +1,10 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-preview-dark.png"><img src="assets/social-preview.png" alt="OneFit Engine: OFE-Raku, OFE-Go, OFE-GUI, plot-go" width="640"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-preview-dark.png"><img src="assets/social-preview.png" alt="OneFit Engine: OFE-Raku, OFE-Go, OFE-GUI, OFE-Plot" width="640"></picture></p>
 
 # OneFit Engine releases
 
 Ready-to-install builds of the OneFit Engine suite: **OFE-Go** (`onefite`,
 the non-linear fitting command line), **OFE-GUI** (`onefite-gui`, its
-browser interface) and **plot-go** (the plots). Every
+browser interface) and **OFE-Plot** (`plot-go`, the plots). Every
 [release](https://github.com/fitteia/OneFit-Engine-Releases/releases) names
 the versions it holds; the [latest one](https://github.com/fitteia/OneFit-Engine-Releases/releases/latest)
 is the current suite.
@@ -38,7 +38,7 @@ the GUI in WSL **Update now**. Suite 0.6.1 made the `.deb` update
 command name the program by its full path. Suite 0.6.0 brought the updater: the
 GUI shows a card in its bottom-right corner when a newer suite is out, the
 `.deb` packages update with one command, and on Windows the About box has
-**Update now**. OFE-Raku 1.1.3 (C v6.1.0) and plot-go 1.2.1 are unchanged.
+**Update now**. OFE-Raku 1.1.3 (C v6.1.0) and OFE-Plot 1.2.1 are unchanged.
 
 ## What each release holds
 
@@ -47,9 +47,9 @@ GUI shows a card in its bottom-right corner when a newer suite is out, the
 | `onefite-go_VERSION_amd64.deb`, `_arm64.deb` | OFE-Go on Debian, Ubuntu, Raspberry Pi OS and WSL |
 | `onefite-go-gui_VERSION_amd64.deb`, `_arm64.deb` | OFE-GUI on the same systems |
 | `onefite-go-VERSION-darwin-ARCH.tar.gz`, `onefite-go-gui-VERSION-darwin-ARCH.tar.gz` | macOS, installed by the Homebrew formulas in this repository |
-| `onefite-gui-setup-VERSION.exe` | Windows installer: OFE-GUI, plot-go and, optionally, the whole suite in WSL |
+| `onefite-gui-setup-VERSION.exe` | Windows installer: OFE-GUI, OFE-Plot and, optionally, the whole suite in WSL |
 | `onefite-gui-VERSION-OS-ARCH.zip` | OFE-GUI on its own, for Linux, macOS and Windows |
-| `plot-go-VERSION-OS-ARCH.zip` | plot-go on its own, for Linux, macOS and Windows |
+| `plot-go-VERSION-OS-ARCH.zip` | OFE-Plot (`plot-go`) on its own, for Linux, macOS and Windows |
 | `SHA256SUMS` | the checksums of all of them |
 
 `amd64` is Intel and AMD; `arm64` is Apple Silicon, Raspberry Pi and other
@@ -134,7 +134,7 @@ Run `onefite-gui-setup-VERSION.exe`. Windows may warn that it is from an
 unknown publisher (the installer is not signed yet): **More info**, then
 **Run anyway**. The full install (the default) has:
 
-- **OFE-GUI and plot-go** on Windows, in the Start menu.
+- **OFE-GUI and OFE-Plot** on Windows, in the Start menu.
 - **The whole suite in WSL**, the part that fits:
   - The installer turns WSL on if it is off; that may need one restart, and
     the install then goes on at the next sign-in.
@@ -152,8 +152,8 @@ and opens <http://127.0.0.1:8143>. **Update the suite in WSL** installs the
 latest release there again. Uninstalling removes the Windows programs only;
 Debian and everything in it stay.
 
-The Windows OFE-GUI on its own (the "OFE-GUI and plot-go only" choice) has no
-engine. It fits on another machine: give that machine's GUI in the form's
+The Windows OFE-GUI on its own (the "OFE-GUI and OFE-Plot only" choice;
+"OFE-GUI and plot-go only" up to suite 0.6.6) has no engine. It fits on another machine: give that machine's GUI in the form's
 "Remote onefite-gui" field, for example `http://127.0.0.1:8143` for the one
 in WSL.
 
@@ -177,7 +177,7 @@ newer suite is published here, with what to type:
 (`-update-pre` for the GUI, or `OFE_UPDATE_CHANNEL=pre`) includes the
 pre-release suites.
 
-## The zips: OFE-GUI or plot-go on their own
+## The zips: OFE-GUI or OFE-Plot on their own
 
 Unzip, and put the program on your PATH. On macOS, a program downloaded
 with a browser is quarantined; allow it once with:
@@ -210,7 +210,7 @@ told when it is available, write to pj.sebastiao@gmail.com. The downloads here
 are provided under the Artistic License 2.0, and third-party components
 keep their own licences; the NOTICE in each package has the details.
 
-- plot-go: [OneFit-Engine-plot](https://github.com/fitteia/OneFit-Engine-plot), public.
+- OFE-Plot (`plot-go`): [OneFit-Engine-plot](https://github.com/fitteia/OneFit-Engine-plot), public.
 - OFE-Raku, the reference engine: [OneFit-Engine](https://github.com/fitteia/OneFit-Engine), public.
 - The engine libraries the OFE-Go packages build:
   [OneFit-Engine-C](https://github.com/fitteia/OneFit-Engine-C),
@@ -228,7 +228,7 @@ git add Formula Casks && git commit -m "Formulas: suite-0.6.6" && git push origi
 scripts/make-suite-release.sh --publish suite-0.6.6 v0.6.5 v0.6.6 v1.2.1 1.1.5
 ```
 
-The arguments are the suite tag, then the OFE-Go, OFE-GUI, plot-go and
+The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
 OFE-Raku versions. The script gathers the files from the components' own
 releases into `build/SUITE/` (`gh` must have access to the private ones),
 checks every file against the digest GitHub records for it, writes

@@ -137,7 +137,7 @@ all="$go_files $gui_files $plot_files"
 # the banner, light or dark with the reader's theme (release notes need full addresses)
 art="https://raw.githubusercontent.com/$here_repo/main/assets"
 cat > "$stage/NOTES.md" <<EOF
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="$art/social-preview-dark.png"><img src="$art/social-preview.png" alt="OneFit Engine: OFE-Raku, OFE-Go, OFE-GUI, plot-go" width="640"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="$art/social-preview-dark.png"><img src="$art/social-preview.png" alt="OneFit Engine: OFE-Raku, OFE-Go, OFE-GUI, OFE-Plot" width="640"></picture></p>
 
 OneFit Engine suite **${suite#suite-}**${prerelease:+ (pre-release: for testing; Homebrew stays on the last final suite)}:
 
@@ -145,7 +145,7 @@ OneFit Engine suite **${suite#suite-}**${prerelease:+ (pre-release: for testing;
 | --- | --- | --- |
 | OFE-Go (\`onefite\`, the command line) | $go_v | on request: pj.sebastiao@gmail.com |
 | OFE-GUI (\`onefite-gui\`, in the browser) | $gui_v | on request: pj.sebastiao@gmail.com |
-| plot-go (the plots) | $plot_v | [OneFit-Engine-plot $plot_tag](https://github.com/$plot_repo/tree/$plot_tag) |
+| OFE-Plot (`plot-go`, the plots) | $plot_v | [OneFit-Engine-plot $plot_tag](https://github.com/$plot_repo/tree/$plot_tag) |
 | OFE-Raku (the reference engine, installed from source) | $raku_version | [OneFit-Engine $raku_version](https://github.com/fitteia/OneFit-Engine/tree/$raku_version) |
 
 The engine libraries the OFE-Go packages build on install (OneFit-Engine-C, OneFit-Engine-minuit, OneFit-Engine-ext-florence) are public; the packages carry their pinned sources.
