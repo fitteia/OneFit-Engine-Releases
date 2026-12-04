@@ -25,10 +25,13 @@ cask "ofe-gui" do
         Security > Open Anyway.
       macOS 11 to 14: Control-click OFE-GUI in Applications > Open.
 
-    A click opens a Terminal window running onefite-gui (close the window,
-    or press Ctrl+C, to stop it); if OFE-GUI is already running, it only
-    opens http://127.0.0.1:8143 in the browser. Extra onefite-gui flags,
-    one per line (e.g. -enable-terminal), go in:
-      ~/Library/Application Support/OFE-GUI/onefite-gui.args
+    Each way of starting OFE-GUI is a profile, a file of onefite-gui flags
+    (one per line, e.g. --ssh ofe@server and --addr 127.0.0.1:8145 for a
+    GUI on a server), in:
+      ~/Library/Application Support/OFE-GUI/profiles/NAME.args
+    Local.args is made on the first click. With more than one profile a
+    click lists them, the last one started preselected. The chosen profile
+    runs in a Terminal window (close it, or press Ctrl+C, to stop it); one
+    already running is only opened in the browser.
   EOS
 end

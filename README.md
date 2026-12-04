@@ -99,10 +99,11 @@ blocks the first open. On macOS 15 and later, go to **System Settings >
 Privacy & Security > Open Anyway**. On earlier versions, Control-click the
 app and choose **Open**.
 
-To give `onefite-gui` other flags, write them one per line in
-`~/Library/Application Support/OFE-GUI/onefite-gui.args`. Each line can be
-`-flag`, `-flag=value` or `-flag value`. For example, this runs the GUI on
-an SSH server:
+Each way of starting OFE-GUI is a profile: a file of `onefite-gui` flags
+in `~/Library/Application Support/OFE-GUI/profiles/`, named `NAME.args`.
+The first click makes `Local.args`, which runs OFE-GUI on your Mac. Each
+line of a profile can be `-flag`, `-flag=value` or `-flag value`. For
+example, `My server.args` runs OFE-GUI on an SSH server:
 
 ```
 --ssh ofe@server
@@ -114,8 +115,11 @@ an SSH server:
 --enable-terminal
 ```
 
-The app looks for a running OFE-GUI, and opens the browser, at the
-`--addr` in that file.
+With more than one profile, a click lists them with their addresses, and
+the profile you started last is already selected, so Return starts it
+again. A profile that is already running is marked, and choosing it only
+opens the browser. Give each profile its own `--addr` so they can run at
+the same time. **Edit profiles…** in the list opens the folder.
 
 ## Windows
 
