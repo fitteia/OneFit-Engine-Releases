@@ -15,8 +15,15 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
-Suite 0.6.4 (OFE-Go 0.6.4, OFE-Raku 1.1.4, OFE-GUI 0.6.3 unchanged): a saved
-fit records each data block's MINUIT status (`fit-status`: whether MIGRAD
+Suite 0.6.5 (OFE-Go 0.6.5, OFE-Raku 1.1.5, OFE-GUI 0.6.5): `--fit-if` and
+`--plot-if` take functions again (`log`, `log10`, `sqrt`, `exp`, `sin`, `cos`,
+`atan2`, `int`, `abs`), the step after the condition is 1 when left out, a
+plain column file gets the condition too, and re-fitting a saved .json/.sav
+takes it, optionally for some blocks only (`'#1-#3:c1<5'`); in OFE-GUI the
+Fit-if and Plot-if fields are under Data quality controls, for both kinds of
+fit. On a Mac, **OFE-GUI.app** (`brew install --cask fitteia/ofe/ofe-gui`)
+starts OFE-GUI from an icon, locally or on a server over SSH, from profiles.
+Suite 0.6.4: a saved fit records each data block's MINUIT status (`fit-status`: whether MIGRAD
 converged, the error matrix, MINOS), read from the engine's own work logs, so
 programs such as OneNMRD can show it without reaching those files; fitted
 numbers, fit methods and exit codes are unchanged. OFE-Go also saves parameter
@@ -54,7 +61,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.6.4_arm64.deb ./onefite-go-gui_0.6.3_arm64.deb
+sudo apt install ./onefite-go_0.6.5_arm64.deb ./onefite-go-gui_0.6.5_arm64.deb
 onefite doctor
 ```
 
@@ -211,14 +218,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.6.4`).
+  release (for example `suite-0.6.5`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.6.4 v0.6.4 v0.6.3 v1.2.1 1.1.4
-git add Formula && git commit -m "Formulas: suite-0.6.4" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.6.4 v0.6.4 v0.6.3 v1.2.1 1.1.4
+scripts/make-suite-release.sh suite-0.6.5 v0.6.5 v0.6.5 v1.2.1 1.1.5
+git add Formula Casks && git commit -m "Formulas: suite-0.6.5" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.6.5 v0.6.5 v0.6.5 v1.2.1 1.1.5
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, plot-go and
