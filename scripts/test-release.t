@@ -131,4 +131,27 @@ STUB
     isnt($code, 0, 'final verification mismatch fails');
     like($text, qr/Verification failed/, 'final mismatch reported');
 }
+{
+    # set_cask, as make-suite-release.sh defines it, on a copy of the cask
+    my $source = read_file("$Bin/make-suite-release.sh");
+    my ($sha_fn) = $source =~ /^(sha256\(\) \{.*\n)/m or die 'sha256() not found';
+    my ($set_cask) = $source =~ /^(set_cask\(\) \{\n.*?\n\}\n)/ms or die 'set_cask() not found';
+    my $dir = tempdir('cask-XXXXXXXX', DIR => $root);
+    make_path("$dir/Casks", "$dir/build/suite-9.9.9");
+    write_file("$dir/Casks/ofe-gui.rb", read_file("$Bin/../Casks/ofe-gui.rb"));
+    write_file("$dir/build/suite-9.9.9/ofe-gui-app-9.8.7.zip", "zip bytes\n");
+    my $script = "set -euo pipefail\nhere_repo=test/repo\nsuite=suite-9.9.9\nstage=build/suite-9.9.9\n"
+        . $sha_fn . $set_cask . 'set_cask Casks/ofe-gui.rb ofe-gui-app-9.8.7.zip 9.8.7' . "\n";
+    my ($code, $text) = run($dir, 'bash', '-c', $script);
+    is($code, 0, 'set_cask runs') or diag $text;
+    my $cask = read_file("$dir/Casks/ofe-gui.rb");
+    my $want;
+    ($code, $want) = run($dir, 'bash', '-c', $sha_fn . 'sha256 build/suite-9.9.9/ofe-gui-app-9.8.7.zip');
+    chomp $want;
+    like($cask, qr/\n  version "9\.8\.7"\n/, 'cask version set');
+    like($cask, qr/\n  sha256 "\Q$want\E"\n/, 'cask sha256 set to the zip');
+    like($cask, qr{\n  url "https://github\.com/test/repo/releases/download/suite-9\.9\.9/ofe-gui-app-9\.8\.7\.zip"\n},
+        'cask url set to this suite');
+    like($cask, qr/depends_on formula: "fitteia\/ofe\/onefite-go-gui"/, 'cask still needs the GUI formula');
+}
 done_testing();

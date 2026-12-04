@@ -20,16 +20,18 @@
 #     onefite-go-gui_V_amd64.deb, onefite-go-gui_V_arm64.deb
 #     onefite-gui-V-OS-ARCH.zip (six), onefite-go-gui-V-darwin-ARCH.tar.gz (two)
 #     onefite-gui-setup-V.exe (the Windows installer, since v0.5.14)
+#     ofe-gui-app-V.zip (OFE-GUI.app, the macOS start icon)
 #   from fitteia/OneFit-Engine-plot (public)
 #     plot-go-V-OS-ARCH.zip (six)
 # checks every file against the SHA-256 digest GitHub records for its
 # release asset (the zips also against their release's SHA256SUMS, the
 # installer against SHA256SUMS-setup.txt),
-# writes SHA256SUMS and the release notes, and sets Formula/*.rb to this
-# suite's archives (url, sha256, version). Commit and push Formula/, then
-# --publish creates the GitHub release SUITE here with its tag at that
-# commit, so the tag holds this suite's formulas (it refuses to run while
-# Formula/ is uncommitted or HEAD is not origin/main).
+# writes SHA256SUMS and the release notes, and sets Formula/*.rb and
+# Casks/ofe-gui.rb to this suite's archives (url, sha256, version). Commit
+# and push Formula/ and Casks/, then --publish creates the GitHub release
+# SUITE here with its tag at that commit, so the tag holds this suite's
+# formulas and cask (it refuses to run while Formula/ or Casks/ is
+# uncommitted or HEAD is not origin/main).
 # Runs on macOS (bash 3.2, BSD tools) and Linux.
 set -euo pipefail
 
@@ -54,7 +56,7 @@ platforms="linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64 windo
 # (a pre-release package is 0.6.0~pre1, but GitHub renames "~" to "." in
 # asset names: onefite-go_0.6.0.pre1_amd64.deb)
 go_files="onefite-go_${go_v//-/.}_amd64.deb onefite-go_${go_v//-/.}_arm64.deb onefite-go-$go_v-darwin-arm64.tar.gz onefite-go-$go_v-darwin-amd64.tar.gz"
-gui_files="onefite-go-gui_${gui_v//-/.}_amd64.deb onefite-go-gui_${gui_v//-/.}_arm64.deb onefite-go-gui-$gui_v-darwin-arm64.tar.gz onefite-go-gui-$gui_v-darwin-amd64.tar.gz onefite-gui-setup-$gui_v.exe"
+gui_files="onefite-go-gui_${gui_v//-/.}_amd64.deb onefite-go-gui_${gui_v//-/.}_arm64.deb onefite-go-gui-$gui_v-darwin-arm64.tar.gz onefite-go-gui-$gui_v-darwin-amd64.tar.gz onefite-gui-setup-$gui_v.exe ofe-gui-app-$gui_v.zip"
 plot_files=""
 for p in $platforms; do
   gui_files="$gui_files onefite-gui-$gui_v-$p.zip"
@@ -170,11 +172,23 @@ set_formula() {
   ' "$file"
   echo "    $file: $version"
 }
+# Cask FILE ZIP VERSION: url, sha256 and version for this suite
+set_cask() {
+  file="$1" zip="$2" version="$3"
+  SUITE_URL="https://github.com/$here_repo/releases/download/$suite/$zip" \
+  SUITE_SHA="$(sha256 "$stage/$zip")" SUITE_VERSION="$version" perl -0pi -e '
+    s{(\n  version ")[^"]*}{$1$ENV{SUITE_VERSION}};
+    s{(\n  sha256 ")[^"]*}{$1$ENV{SUITE_SHA}};
+    s{(\n  url ")[^"]*}{$1$ENV{SUITE_URL}};
+  ' "$file"
+  echo "    $file: $version"
+}
 if [ -z "$prerelease" ]; then
   set_formula Formula/onefite-go.rb onefite-go "$go_v"
   set_formula Formula/onefite-go-gui.rb onefite-go-gui "$gui_v"
+  set_cask Casks/ofe-gui.rb "ofe-gui-app-$gui_v.zip" "$gui_v"
 else
-  echo "    pre-release: Formula/ left at the last final suite"
+  echo "    pre-release: Formula/ and Casks/ left at the last final suite"
 fi
 
 echo "==> Ready: $(echo $all | wc -w | tr -d ' ') files, SHA256SUMS and NOTES.md in $stage"
@@ -183,16 +197,16 @@ if [ -z "$publish" ] && [ -n "$prerelease" ]; then
   exit 0
 fi
 if [ -z "$publish" ]; then
-  echo "    Check them, commit and push the formulas, then rerun with --publish:"
-  echo "    git add Formula && git commit -m \"Formulas: $suite\" && git push origin main"
+  echo "    Check them, commit and push the formulas and the cask, then rerun with --publish:"
+  echo "    git add Formula Casks && git commit -m \"Formulas: $suite\" && git push origin main"
   exit 0
 fi
 
 # The release tag must hold this suite's formulas: they have to be
 # committed and on GitHub before the release is created at that commit.
-git diff --quiet HEAD -- Formula || {
-  echo "Formula/ differs from the last commit: commit and push the formulas first:" >&2
-  echo "    git add Formula && git commit -m \"Formulas: $suite\" && git push origin main" >&2
+git diff --quiet HEAD -- Formula Casks || {
+  echo "Formula/ or Casks/ differs from the last commit: commit and push them first:" >&2
+  echo "    git add Formula Casks && git commit -m \"Formulas: $suite\" && git push origin main" >&2
   exit 1
 }
 git fetch -q origin main

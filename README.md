@@ -86,6 +86,37 @@ Fortran compiler). Follow what `brew info fitteia/ofe/onefite-go` says
 about `OFE_PATH`, then check with `onefite doctor`. `brew upgrade` moves to
 the next suite release.
 
+For a start icon in Applications, add the OFE-GUI app:
+
+```sh
+brew install --cask fitteia/ofe/ofe-gui
+```
+
+A click on **OFE-GUI** opens a Terminal window that runs `onefite-gui`. To
+stop it, close the window or press Ctrl+C. If OFE-GUI is already running,
+the click only opens it in the browser. The app is not signed yet, so macOS
+blocks the first open. On macOS 15 and later, go to **System Settings >
+Privacy & Security > Open Anyway**. On earlier versions, Control-click the
+app and choose **Open**.
+
+To give `onefite-gui` other flags, write them one per line in
+`~/Library/Application Support/OFE-GUI/onefite-gui.args`. Each line can be
+`-flag`, `-flag=value` or `-flag value`. For example, this runs the GUI on
+an SSH server:
+
+```
+--ssh ofe@server
+--addr 127.0.0.1:8145
+--remote-gui /opt/onefite-go/bin/onefite-gui
+--remote-dir /home/ofe/public_html
+--onefite /opt/onefite-go/bin/onefite
+--ofe-path /opt/onefite-go
+--enable-terminal
+```
+
+The app looks for a running OFE-GUI, and opens the browser, at the
+`--addr` in that file.
+
 ## Windows
 
 Run `onefite-gui-setup-VERSION.exe`. Windows may warn that it is from an
@@ -128,7 +159,8 @@ newer suite is published here, with what to type:
 - Windows: **Update now** in OFE-GUI's About box (click the logo) runs the new
   installer, which also updates the suite in WSL. From suite 0.6.2 on the
   GUI in WSL (Start menu > **OFE-GUI (WSL)**) has it too.
-- macOS: `brew update && brew upgrade onefite-go onefite-go-gui`.
+- macOS: `brew update && brew upgrade onefite-go onefite-go-gui` (and
+  `brew upgrade --cask ofe-gui` if you have the app).
 
 `onefite update --check` only says whether there is one. `--pre`
 (`-update-pre` for the GUI, or `OFE_UPDATE_CHANNEL=pre`) includes the
