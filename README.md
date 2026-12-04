@@ -15,7 +15,7 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
-Suite 0.6.5 (OFE-Go 0.6.5, OFE-Raku 1.1.5, OFE-GUI 0.6.5): `--fit-if` and
+Suite 0.6.5 (OFE-Go 0.6.5, OFE-Raku 1.1.5, OFE-GUI 0.6.6): `--fit-if` and
 `--plot-if` take functions again (`log`, `log10`, `sqrt`, `exp`, `sin`, `cos`,
 `atan2`, `int`, `abs`), the step after the condition is 1 when left out, a
 plain column file gets the condition too, and re-fitting a saved .json/.sav
@@ -61,7 +61,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.6.5_arm64.deb ./onefite-go-gui_0.6.5_arm64.deb
+sudo apt install ./onefite-go_0.6.5_arm64.deb ./onefite-go-gui_0.6.6_arm64.deb
 onefite doctor
 ```
 
@@ -223,9 +223,9 @@ keep their own licences; the NOTICE in each package has the details.
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.6.5 v0.6.5 v0.6.5 v1.2.1 1.1.5
+scripts/make-suite-release.sh suite-0.6.5 v0.6.5 v0.6.6 v1.2.1 1.1.5
 git add Formula Casks && git commit -m "Formulas: suite-0.6.5" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.6.5 v0.6.5 v0.6.5 v1.2.1 1.1.5
+scripts/make-suite-release.sh --publish suite-0.6.5 v0.6.5 v0.6.6 v1.2.1 1.1.5
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, plot-go and
