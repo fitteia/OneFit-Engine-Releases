@@ -145,7 +145,7 @@ OneFit Engine suite **${suite#suite-}**${prerelease:+ (pre-release: for testing;
 | --- | --- | --- |
 | OFE-Go (\`onefite\`, the command line) | $go_v | on request: pj.sebastiao@gmail.com |
 | OFE-GUI (\`onefite-gui\`, in the browser) | $gui_v | on request: pj.sebastiao@gmail.com |
-| OFE-Plot (`plot-go`, the plots) | $plot_v | [OneFit-Engine-plot $plot_tag](https://github.com/$plot_repo/tree/$plot_tag) |
+| OFE-Plot (\`plot-go\`, the plots) | $plot_v | [OneFit-Engine-plot $plot_tag](https://github.com/$plot_repo/tree/$plot_tag) |
 | OFE-Raku (the reference engine, installed from source) | $raku_version | [OneFit-Engine $raku_version](https://github.com/fitteia/OneFit-Engine/tree/$raku_version) |
 
 The engine libraries the OFE-Go packages build on install (OneFit-Engine-C, OneFit-Engine-minuit, OneFit-Engine-ext-florence) are public; the packages carry their pinned sources.
