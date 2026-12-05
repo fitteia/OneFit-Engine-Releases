@@ -15,6 +15,16 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.6.7 (OFE-Go 0.6.7, OFE-Raku 1.1.6, OFE-GUI 0.6.7): with `--fit-if`
+the results count only the rows actually fitted (Npts, ndf, and each data
+set's own removed outliers), removing outliers never brings back or repeats
+rows, and the plotted errors are scaled by sqrt(chi2/(N-p)). A fit with no
+degrees of freedom left (N <= p) or a perfect fit (chi2 = 0) keeps its
+errors as fitted and as supplied, with a warning, instead of NaN or Inf; a
+perfect fit's chi2 now shows 0. With `--remove-outliers`, OFE-Go's first plot
+(before pruning) has the chi2 ~ ndf error bars too, as OFE-Raku's. A remote saved fit takes Fit-if/Plot-if
+too. OFE-Raku's INSTALL installs its Raku modules system-wide when it
+installs there (its tests failed if they were only in the user's home).
 Suite 0.6.6 (OFE-Go 0.6.5, OFE-Raku 1.1.5, OFE-GUI 0.6.6): `--fit-if` and
 `--plot-if` take functions again (`log`, `log10`, `sqrt`, `exp`, `sin`, `cos`,
 `atan2`, `int`, `abs`), the step after the condition is 1 when left out, a
@@ -61,7 +71,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.6.5_arm64.deb ./onefite-go-gui_0.6.6_arm64.deb
+sudo apt install ./onefite-go_0.6.7_arm64.deb ./onefite-go-gui_0.6.7_arm64.deb
 onefite doctor
 ```
 
@@ -218,14 +228,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.6.6`).
+  release (for example `suite-0.6.7`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.6.6 v0.6.5 v0.6.6 v1.2.1 1.1.5
-git add Formula Casks && git commit -m "Formulas: suite-0.6.6" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.6.6 v0.6.5 v0.6.6 v1.2.1 1.1.5
+scripts/make-suite-release.sh suite-0.6.7 v0.6.7 v0.6.7 v1.2.1 1.1.6
+git add Formula Casks && git commit -m "Formulas: suite-0.6.7" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.6.7 v0.6.7 v0.6.7 v1.2.1 1.1.6
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
