@@ -15,6 +15,19 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.0 (OFE-Go 0.8.0, OFE-GUI 0.8.0; OFE-Raku 1.1.7 and OFE-Plot
+1.2.1 as before): comparing the effective exponent of several fits, with
+uncertainties. `onefite compare` puts exponent analyses against a chosen
+reference: the difference of p(f) with its combined band, the Wasserstein,
+Kolmogorov-Smirnov and Jensen-Shannon distances of the distributions of p,
+and the differences of median, spread and interval fractions. `onefite
+exponent --samples=N` (`fit --exponent-samples`) draws parameter sets from
+MINUIT's covariance, without refitting, for p's spread, a simultaneous band
+over the whole curve and the uncertainty of every number, including those
+of the comparison. OFE-GUI's Scaling window has a reference star on each
+fit, a Δp(f) panel, a Comparison table and an Uncertainty setting, and
+writes the difference as a figure too.
+
 Suite 0.7.0 (OFE-Go 0.7.0, OFE-Raku 1.1.7, OFE-GUI 0.7.0): the effective
 exponent p = -d ln R/d ln f of a fitted relaxation profile. OFE-Go draws
 p(f) at the fitted curve's points (`fit --exponent-plot`, or `onefite
@@ -85,7 +98,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.7.0_arm64.deb ./onefite-go-gui_0.7.0_arm64.deb
+sudo apt install ./onefite-go_0.8.0_arm64.deb ./onefite-go-gui_0.8.0_arm64.deb
 onefite doctor
 ```
 
@@ -242,14 +255,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.7.0`).
+  release (for example `suite-0.8.0`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.7.0 v0.7.0 v0.7.0 v1.2.1 1.1.7
-git add Formula Casks && git commit -m "Formulas: suite-0.7.0" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.7.0 v0.7.0 v0.7.0 v1.2.1 1.1.7
+scripts/make-suite-release.sh suite-0.8.0 v0.8.0 v0.8.0 v1.2.1 1.1.7
+git add Formula Casks && git commit -m "Formulas: suite-0.8.0" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.0 v0.8.0 v0.8.0 v1.2.1 1.1.7
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
