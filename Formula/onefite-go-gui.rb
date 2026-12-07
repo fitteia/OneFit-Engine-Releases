@@ -6,16 +6,16 @@
 class OnefiteGoGui < Formula
   desc "Browser-based front end for OFE-Go"
   homepage "https://github.com/fitteia/OneFit-Engine-Releases"
-  version "0.7.0"
+  version "0.8.0"
   license "Artistic-2.0"
 
   on_arm do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.7.0/onefite-go-gui-0.7.0-darwin-arm64.tar.gz"
-    sha256 "7d70a36726bd4fdaf2a02d182249df309f2d89cea059645b133fd0640a9f259b"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.8.0/onefite-go-gui-0.8.0-darwin-arm64.tar.gz"
+    sha256 "a6a5ccf2918306d3aee9ea83d9496ba9c36ed4fee02280818148e07f6371cac0"
   end
   on_intel do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.7.0/onefite-go-gui-0.7.0-darwin-amd64.tar.gz"
-    sha256 "7511cf49ac40827e3625dff4853f336b727e8f818e874bdf0e3593e2d70f78fd"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.8.0/onefite-go-gui-0.8.0-darwin-amd64.tar.gz"
+    sha256 "bc704da8d5c293dc27f810808be2abff96192e5b0a4108e65759049d24c45808"
   end
 
   depends_on "fitteia/ofe/onefite-go"
