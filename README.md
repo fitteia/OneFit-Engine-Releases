@@ -15,6 +15,20 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.7.0 (OFE-Go 0.7.0, OFE-Raku 1.1.7, OFE-GUI 0.7.0): the effective
+exponent p = -d ln R/d ln f of a fitted relaxation profile. OFE-Go draws
+p(f) at the fitted curve's points (`fit --exponent-plot`, or `onefite
+exponent` on a fit's folder), with the data's own p as points, p of chosen
+parts of the model (`--exponent-parts=3;1,2`), an uncertainty band from
+MINUIT's covariance (with `--reduced-chi2`; OFE-C v6.1.1 now writes it as
+`fit.cov`), and the distribution of p over a window (median, quantiles,
+fractions per interval, cumulative fraction), all of it also in
+`exponent-N.json`. OFE-GUI has an "exponent p" checkbox, the p plots in
+Plots, and a Scaling window that compares p(f), the profile and the
+distribution of several fits or models over one window and writes the
+comparison as Figures. OFE-Raku pins OFE-C v6.1.1 too, and now refuses a
+start or fixed value written after a parameter's limits (`a[0<10]:1`; write
+`a:1[0<10]`), as OFE-Go already did.
 Suite 0.6.7 (OFE-Go 0.6.7, OFE-Raku 1.1.6, OFE-GUI 0.6.7): with `--fit-if`
 the results count only the rows actually fitted (Npts, ndf, and each data
 set's own removed outliers), removing outliers never brings back or repeats
@@ -71,7 +85,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.6.7_arm64.deb ./onefite-go-gui_0.6.7_arm64.deb
+sudo apt install ./onefite-go_0.7.0_arm64.deb ./onefite-go-gui_0.7.0_arm64.deb
 onefite doctor
 ```
 
@@ -228,14 +242,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.6.7`).
+  release (for example `suite-0.7.0`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.6.7 v0.6.7 v0.6.7 v1.2.1 1.1.6
-git add Formula Casks && git commit -m "Formulas: suite-0.6.7" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.6.7 v0.6.7 v0.6.7 v1.2.1 1.1.6
+scripts/make-suite-release.sh suite-0.7.0 v0.7.0 v0.7.0 v1.2.1 1.1.7
+git add Formula Casks && git commit -m "Formulas: suite-0.7.0" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.7.0 v0.7.0 v0.7.0 v1.2.1 1.1.7
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
