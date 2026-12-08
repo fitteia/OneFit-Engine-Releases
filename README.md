@@ -15,6 +15,15 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.2 (OFE-Go 0.8.1, OFE-GUI 0.8.2; OFE-Raku 1.1.7 and OFE-Plot
+1.2.1 as before): an AI agent started in OFE-GUI's terminal now learns the
+whole suite - what each part does, where its manual is, and how to use
+the effective exponent and the Scaling page through the GUI - and the
+guide files the GUI wrote follow each update (every start rewrites them;
+your own AGENTS.md is never touched). The Help pages describe the
+exponent and Scaling, and `onefite --help` lists `onefite exponent
+--samples`.
+
 Suite 0.8.1 (OFE-GUI 0.8.1; OFE-Go 0.8.0, OFE-Raku 1.1.7 and OFE-Plot
 1.2.1 as before): in JSON/SAV mode the model editor lists the library
 functions and aliases (a function is joined to the model with its new
@@ -105,7 +114,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.0_arm64.deb ./onefite-go-gui_0.8.1_arm64.deb
+sudo apt install ./onefite-go_0.8.1_arm64.deb ./onefite-go-gui_0.8.2_arm64.deb
 onefite doctor
 ```
 
@@ -262,14 +271,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.1`).
+  release (for example `suite-0.8.2`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.1 v0.8.0 v0.8.1 v1.2.1 1.1.7
-git add Formula Casks && git commit -m "Formulas: suite-0.8.1" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.1 v0.8.0 v0.8.1 v1.2.1 1.1.7
+scripts/make-suite-release.sh suite-0.8.2 v0.8.1 v0.8.2 v1.2.1 1.1.7
+git add Formula Casks && git commit -m "Formulas: suite-0.8.2" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.2 v0.8.1 v0.8.2 v1.2.1 1.1.7
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
