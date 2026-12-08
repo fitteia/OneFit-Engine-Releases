@@ -4,10 +4,10 @@
 # scripts/make-suite-release.sh sets the url, sha256 and version at each
 # suite release (one zip for Apple Silicon and Intel: the app is a script).
 cask "ofe-gui" do
-  version "0.8.3"
-  sha256 "569bd856c799f92bbc87ad0aba368fdee7a3703224fd4aeaa7e79ea19a66d093"
+  version "0.8.4"
+  sha256 "825b7ae35b9dde97e9384e9bf189ce886ee76bf9837c98e089f21ea8aa74cfa0"
 
-  url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.8.3/ofe-gui-app-0.8.3.zip"
+  url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.8.4/ofe-gui-app-0.8.4.zip"
   name "OFE-GUI"
   desc "Start icon for OFE-GUI, the browser front end of OFE-Go"
   homepage "https://github.com/fitteia/OneFit-Engine-Releases"
