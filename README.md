@@ -15,6 +15,13 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.1 (OFE-GUI 0.8.1; OFE-Go 0.8.0, OFE-Raku 1.1.7 and OFE-Plot
+1.2.1 as before): in JSON/SAV mode the model editor lists the library
+functions and aliases (a function is joined to the model with its new
+parameters, an alias replaces it); the Scaling window gets a splitter
+between its plot columns to widen the Comparison table, and an info icon
+on every plot and table row with the theory behind it and references.
+
 Suite 0.8.0 (OFE-Go 0.8.0, OFE-GUI 0.8.0; OFE-Raku 1.1.7 and OFE-Plot
 1.2.1 as before): comparing the effective exponent of several fits, with
 uncertainties. `onefite compare` puts exponent analyses against a chosen
@@ -98,7 +105,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.0_arm64.deb ./onefite-go-gui_0.8.0_arm64.deb
+sudo apt install ./onefite-go_0.8.0_arm64.deb ./onefite-go-gui_0.8.1_arm64.deb
 onefite doctor
 ```
 
@@ -255,14 +262,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.0`).
+  release (for example `suite-0.8.1`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.0 v0.8.0 v0.8.0 v1.2.1 1.1.7
-git add Formula Casks && git commit -m "Formulas: suite-0.8.0" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.0 v0.8.0 v0.8.0 v1.2.1 1.1.7
+scripts/make-suite-release.sh suite-0.8.1 v0.8.0 v0.8.1 v1.2.1 1.1.7
+git add Formula Casks && git commit -m "Formulas: suite-0.8.1" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.1 v0.8.0 v0.8.1 v1.2.1 1.1.7
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
