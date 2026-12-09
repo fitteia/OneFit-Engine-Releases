@@ -7,7 +7,7 @@ cask "ofe-gui" do
   version "0.8.10"
   sha256 "f1c1c52207c9c30fe430bd0b603ebc358332f6acf36041e4118fe93c54400878"
 
-  url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.8.10/ofe-gui-app-0.8.10.zip"
+  url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.8.11/ofe-gui-app-0.8.10.zip"
   name "OFE-GUI"
   desc "Start icon for OFE-GUI, the browser front end of OFE-Go"
   homepage "https://github.com/fitteia/OneFit-Engine-Releases"
