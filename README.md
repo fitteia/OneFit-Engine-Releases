@@ -15,6 +15,23 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.9 (OFE-Go 0.8.3, OFE-GUI 0.8.9, OFE-Raku 1.1.8; OFE-Plot 1.2.1
+as before): `--remove-outliers` keeps each remaining point's own error in
+the refit - supplied errors such as 10% of y stay proportional, and only
+one common factor per block rescales them so that chi-square is close to
+the degrees of freedom (both engines used to give every kept point the
+same error) - and `--ro=0` is the same fit as without it. In OFE-GUI, a
+batch of saved fits continues each fit from its own result, fixing a
+parameter at a value outside its bounds drops them, the Fits bar follows
+each fit's completion live (0.8.8), and the Help says so (0.8.9).
+
+Suite 0.8.7 (OFE-GUI 0.8.7; OFE-Go 0.8.2, OFE-Raku 1.1.7 and OFE-Plot
+1.2.1 as before): fit names - a name proposed from the input follows the
+next file you pick, a typed one stays, **Numbered** writes `NAME-2`,
+`NAME-3` ..., and a **Plot** draws into `NAME-plot/` beside the fit - and
+History's **All runs** with readable rows, search, filters and a chi2
+summary.
+
 Suite 0.8.6 (OFE-GUI 0.8.6; OFE-Go 0.8.2, OFE-Raku 1.1.7 and OFE-Plot
 1.2.1 as before): Figures can delete a figure (**Delete…**: its files move
 to `figures/.trash/`, with **Undo** right after), and the Exponents page's
@@ -144,7 +161,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.2_arm64.deb ./onefite-go-gui_0.8.6_arm64.deb
+sudo apt install ./onefite-go_0.8.3_arm64.deb ./onefite-go-gui_0.8.9_arm64.deb
 onefite doctor
 ```
 
@@ -301,14 +318,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.6`).
+  release (for example `suite-0.8.9`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.6 v0.8.2 v0.8.6 v1.2.1 1.1.7
-git add Formula Casks && git commit -m "Formulas: suite-0.8.6" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.6 v0.8.2 v0.8.6 v1.2.1 1.1.7
+scripts/make-suite-release.sh suite-0.8.9 v0.8.3 v0.8.9 v1.2.1 1.1.8
+git add Formula Casks && git commit -m "Formulas: suite-0.8.9" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.9 v0.8.3 v0.8.9 v1.2.1 1.1.8
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
