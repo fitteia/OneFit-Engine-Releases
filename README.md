@@ -15,6 +15,11 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.6 (OFE-GUI 0.8.6; OFE-Go 0.8.2, OFE-Raku 1.1.7 and OFE-Plot
+1.2.1 as before): Figures can delete a figure (**Delete…**: its files move
+to `figures/.trash/`, with **Undo** right after), and the Exponents page's
+**Figure…** asks for one name and lists the figures it writes from it.
+
 Suite 0.8.5 (OFE-GUI 0.8.5; OFE-Go 0.8.2, OFE-Raku 1.1.7 and OFE-Plot
 1.2.1 as before): the Exponents plots are drawn on a white plot area in
 every theme, as the main window's Plots pane, so they no longer lose
@@ -139,7 +144,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.2_arm64.deb ./onefite-go-gui_0.8.5_arm64.deb
+sudo apt install ./onefite-go_0.8.2_arm64.deb ./onefite-go-gui_0.8.6_arm64.deb
 onefite doctor
 ```
 
@@ -296,14 +301,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.5`).
+  release (for example `suite-0.8.6`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.5 v0.8.2 v0.8.5 v1.2.1 1.1.7
-git add Formula Casks && git commit -m "Formulas: suite-0.8.5" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.5 v0.8.2 v0.8.5 v1.2.1 1.1.7
+scripts/make-suite-release.sh suite-0.8.6 v0.8.2 v0.8.6 v1.2.1 1.1.7
+git add Formula Casks && git commit -m "Formulas: suite-0.8.6" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.6 v0.8.2 v0.8.6 v1.2.1 1.1.7
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
