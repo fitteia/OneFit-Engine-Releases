@@ -15,6 +15,16 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.14 (OFE-GUI 0.8.14, OFE-Go 0.8.4, OFE-Raku 1.1.10; OFE-Plot
+1.2.1 as before): refitting a saved fit no longer adds a value to each
+block's `# DATA` line (the extra `dum_N`/`T_N` columns that grew by one per
+refit), in both engines. A new OFE-GUI install opens with a ready layout
+and fitteia's example (`fitteia-example.dat` and the model
+`y(x,a,b,c)=a\+b*x\+c*pow(x,2.0)`). Parameter-table edits go into the fit
+itself and never into Extra arguments; an alias name in the model field
+becomes its expression; the Exponents Add list shows each fit's blocks as
+before 0.8.13.
+
 Suite 0.8.13 (OFE-GUI 0.8.12; OFE-Go 0.8.3, OFE-Raku 1.1.9 and OFE-Plot
 1.2.1 as before): the GUI's Exponents tab labels each block by its TAG
 (from the fit results), so the figures' legends name the sample or
@@ -189,7 +199,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.3_arm64.deb ./onefite-go-gui_0.8.12_arm64.deb
+sudo apt install ./onefite-go_0.8.4_arm64.deb ./onefite-go-gui_0.8.14_arm64.deb
 onefite doctor
 ```
 
@@ -346,14 +356,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.13`).
+  release (for example `suite-0.8.14`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.13 v0.8.3 v0.8.12 v1.2.1 1.1.9
-git add Formula Casks && git commit -m "Formulas: suite-0.8.13" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.13 v0.8.3 v0.8.12 v1.2.1 1.1.9
+scripts/make-suite-release.sh suite-0.8.14 v0.8.4 v0.8.14 v1.2.1 1.1.10
+git add Formula Casks && git commit -m "Formulas: suite-0.8.14" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.14 v0.8.4 v0.8.14 v1.2.1 1.1.10
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
