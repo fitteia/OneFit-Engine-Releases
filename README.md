@@ -15,6 +15,13 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.16 (OFE-GUI 0.8.16; OFE-Go 0.8.5, OFE-Raku 1.1.10 and OFE-Plot
+1.2.1 as before): the Windows installer supports WSL 1, for PCs and virtual
+machines without virtualization. It picks WSL 1 by itself when WSL 2 cannot
+run, or on request (a box on its settings page), and starts the GUI in
+Debian without systemd. It now asks for Debian's first user itself, and on
+WSL 1 it keeps Debian's own updates (dbus, systemd) from failing.
+
 Suite 0.8.15 (OFE-GUI 0.8.15, OFE-Go 0.8.5; OFE-Raku 1.1.10 and OFE-Plot
 1.2.1 as before): Exponents runs its draws and band steps in parallel
 (about three times faster), and two runs on the same fit folder no longer
@@ -207,7 +214,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.15_arm64.deb
+sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.16_arm64.deb
 onefite doctor
 ```
 
@@ -364,14 +371,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.15`).
+  release (for example `suite-0.8.16`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.15 v0.8.5 v0.8.15 v1.2.1 1.1.10
-git add Formula Casks && git commit -m "Formulas: suite-0.8.15" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.15 v0.8.5 v0.8.15 v1.2.1 1.1.10
+scripts/make-suite-release.sh suite-0.8.16 v0.8.5 v0.8.16 v1.2.1 1.1.10
+git add Formula Casks && git commit -m "Formulas: suite-0.8.16" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.16 v0.8.5 v0.8.16 v1.2.1 1.1.10
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
