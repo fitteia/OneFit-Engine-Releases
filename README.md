@@ -15,6 +15,12 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.20 (OFE-GUI 0.8.20; OFE-Go 0.8.5, OFE-Raku 1.1.10 and OFE-Plot
+1.2.1 as before): the top bar's Exponents button moved into a new
+**Tools ▾** menu, as **Tools → NMR → Exponents**; a toolbar order you saved
+keeps Tools where Exponents was. The menu stays under its button when the
+page scrolls.
+
 Suite 0.8.19 (OFE-GUI 0.8.19; OFE-Go 0.8.5, OFE-Raku 1.1.10 and OFE-Plot
 1.2.1 as before): the Windows installer's repair of a half-updated Debian
 never removes another package any more - when Debian has a broken package
@@ -236,7 +242,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.19_arm64.deb
+sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.20_arm64.deb
 onefite doctor
 ```
 
@@ -393,14 +399,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.19`).
+  release (for example `suite-0.8.20`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.19 v0.8.5 v0.8.19 v1.2.1 1.1.10
-git add Formula Casks && git commit -m "Formulas: suite-0.8.19" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.19 v0.8.5 v0.8.19 v1.2.1 1.1.10
+scripts/make-suite-release.sh suite-0.8.20 v0.8.5 v0.8.20 v1.2.1 1.1.10
+git add Formula Casks && git commit -m "Formulas: suite-0.8.20" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.20 v0.8.5 v0.8.20 v1.2.1 1.1.10
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
