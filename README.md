@@ -15,6 +15,19 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.23 (OFE-GUI 0.8.23, OFE-Go 0.8.5, OFE-Raku 1.1.10,
+OFE-Plot 1.2.1) updates **Save as…** with a wider filename field, room for
+the extension and batch scope, and a bottom-right resize handle. The
+fields reflow as the window narrows, and the dialog follows the
+selected theme. If a Scratch batch is replaced or deleted, an older tab
+clears its results. Result reads and refits check the run that produced
+the files. A manually started GUI on Linux or macOS
+can restart into an installed update after active fits and transfers
+finish. Pages with unsaved edits prompt before reloading. On supported
+installations, **About → Update now** can send the update command
+to the embedded terminal after confirmation. Short toolbar labels
+show their full text on hover without shifting other buttons.
+
 Suite 0.8.21 (OFE-GUI 0.8.21; OFE-Go 0.8.5, OFE-Raku 1.1.10 and OFE-Plot
 1.2.1 as before): a batch (several fits, or Split jobs) can run as
 **Scratch**, chosen next to **Jobs** or **Split jobs**. A Scratch batch
@@ -252,7 +265,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.21_arm64.deb
+sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.23_arm64.deb
 onefite doctor
 ```
 
@@ -409,14 +422,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.21`).
+  release (for example `suite-0.8.23`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.21 v0.8.5 v0.8.21 v1.2.1 1.1.10
-git add Formula Casks && git commit -m "Formulas: suite-0.8.21" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.21 v0.8.5 v0.8.21 v1.2.1 1.1.10
+scripts/make-suite-release.sh suite-0.8.23 v0.8.5 v0.8.23 v1.2.1 1.1.10
+git add Formula Casks && git commit -m "Formulas: suite-0.8.23" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.8.23 v0.8.5 v0.8.23 v1.2.1 1.1.10
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
