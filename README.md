@@ -15,6 +15,14 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.8.24 (OFE-GUI 0.8.24, OFE-Go 0.8.5, OFE-Raku 1.1.10,
+OFE-Plot 1.2.1) adds **Save batch as…** to the Fits bar. It saves the batch
+as a named Jobs file and copies completed results so you can refit them
+after the original batch folder is removed. A failed fit keeps the model
+and data paths recorded when the batch ran. If a Scratch run is replaced
+while you are saving, the GUI rejects the save, including retries from
+the Jobs editor. Other Jobs files can keep using earlier saved copies.
+
 Suite 0.8.23 (OFE-GUI 0.8.23, OFE-Go 0.8.5, OFE-Raku 1.1.10,
 OFE-Plot 1.2.1) updates **Save as…** with a wider filename field, room for
 the extension and batch scope, and a bottom-right resize handle. The
