@@ -15,6 +15,18 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.1 (OFE-GUI 0.9.1, OFE-Go 0.9.0, OFE-Raku 1.2.0, OFE-Plot 1.2.1)
+adds the **Inverse Laplace** tool: relaxation-time distributions with fixed
+or uniform-penalty (UPEN) smoothing, stacked profiles and recovery data,
+drawn like the fits. **Save as…** now saves a whole batch as JSON, SAV or
+one Excel workbook (a sheet per fit); a saved batch ZIP reopens as a batch.
+Both engines repair data-file metadata instead of failing: commas in
+`# DATA`, `# TAG`, `# XAXIS` and `# YAXIS` lines are removed, an unquoted
+`# TITLE` is quoted and placed inside its data, and a saved fit's DATA
+names follow its `T`; each repair is noted in the output, and the data
+file itself is left as it is. A model using an undeclared variable stops
+before compiling, with the variable's name.
+
 Suite 0.8.24 (OFE-GUI 0.8.24, OFE-Go 0.8.5, OFE-Raku 1.1.10,
 OFE-Plot 1.2.1) adds **Save batch as…** to the Fits bar. It saves the batch
 as a named Jobs file and copies completed results so you can refit them
@@ -435,9 +447,9 @@ keep their own licences; the NOTICE in each package has the details.
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.8.23 v0.8.5 v0.8.23 v1.2.1 1.1.10
+scripts/make-suite-release.sh suite-0.9.1 v0.9.0 v0.9.1 v1.2.1 1.2.0
 git add Formula Casks && git commit -m "Formulas: suite-0.8.23" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.8.23 v0.8.5 v0.8.23 v1.2.1 1.1.10
+scripts/make-suite-release.sh --publish suite-0.9.1 v0.9.0 v0.9.1 v1.2.1 1.2.0
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
