@@ -15,6 +15,17 @@ OFE-Raku, the reference engine, is installed from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.2 (OFE-GUI 0.9.2, OFE-Go 0.9.1, OFE-Raku 1.2.1, OFE-Plot 1.2.1)
+makes the fit mode do what the GUI shows, with no flags added behind it:
+Auto keeps a saved fit's own type, an explicit mode overrides it and says
+so in a notice, and a batch fit's name carries its mode once. **Save as…**
+asks whether saved fits keep the type they ran or the one of their input.
+In OFE-GUI, the Exponents tool picks fits by folder, with a filter; the
+UPEN constants show in Inverse Laplace with their defaults; results that
+an agent runs from the terminal load in the page reliably; the Parameters
+table grows to show new parameters; and options you set stand out more in
+the light theme.
+
 Suite 0.9.1 (OFE-GUI 0.9.1, OFE-Go 0.9.0, OFE-Raku 1.2.0, OFE-Plot 1.2.1)
 adds the **Inverse Laplace** tool: relaxation-time distributions with fixed
 or uniform-penalty (UPEN) smoothing, stacked profiles and recovery data,
@@ -447,9 +458,9 @@ keep their own licences; the NOTICE in each package has the details.
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.1 v0.9.0 v0.9.1 v1.2.1 1.2.0
+scripts/make-suite-release.sh suite-0.9.2 v0.9.1 v0.9.2 v1.2.1 1.2.1
 git add Formula Casks && git commit -m "Formulas: suite-0.8.23" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.1 v0.9.0 v0.9.1 v1.2.1 1.2.0
+scripts/make-suite-release.sh --publish suite-0.9.2 v0.9.1 v0.9.2 v1.2.1 1.2.1
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
