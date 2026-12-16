@@ -7,16 +7,16 @@
 class OnefiteGo < Formula
   desc "OneFit-Engine non-linear fitting CLI (OFE-Go)"
   homepage "https://github.com/fitteia/OneFit-Engine-Releases"
-  version "0.9.0"
+  version "0.9.1"
   license "Artistic-2.0"
 
   on_arm do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.1/onefite-go-0.9.0-darwin-arm64.tar.gz"
-    sha256 "48ba5dbb022e334d51ef427fed5571cbc3077fd316523ae3afa573c8528a5082"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.2/onefite-go-0.9.1-darwin-arm64.tar.gz"
+    sha256 "725a9714b026825cfabccb288697f1357e5fb086d59a587ba55fb077968a2262"
   end
   on_intel do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.1/onefite-go-0.9.0-darwin-amd64.tar.gz"
-    sha256 "a2538990762d152b91797b966ea64a023e6ebbb24ee924a09e2713c0241f8621"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.2/onefite-go-0.9.1-darwin-amd64.tar.gz"
+    sha256 "aad0becc20e8771259ad60165dda4c5e7f906e9c717d4182c3ff070456ab29e4"
   end
 
   depends_on "gcc"
