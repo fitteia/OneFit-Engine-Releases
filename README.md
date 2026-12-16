@@ -468,7 +468,7 @@ keep their own licences; the NOTICE in each package has the details.
 
 ```sh
 scripts/make-suite-release.sh suite-0.9.3 v0.9.2 v0.9.3 v1.2.1 1.2.2
-git add Formula Casks && git commit -m "Formulas: suite-0.8.23" && git push origin main
+git add Formula Casks && git commit -m "Formulas: suite-0.9.3" && git push origin main
 scripts/make-suite-release.sh --publish suite-0.9.3 v0.9.2 v0.9.3 v1.2.1 1.2.2
 ```
 
