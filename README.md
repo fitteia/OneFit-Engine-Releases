@@ -12,9 +12,16 @@ is the current suite.
 Videos (introduction, remote hosts, fits and batches):
 [OneFit-Engine-Videos](https://github.com/fitteia/OneFit-Engine-Videos).
 OFE-Raku, the reference engine, comes as a Debian package in each suite
-since 0.9.4, or is installed from source from its own repository,
+since 0.9.4 and as a Homebrew formula for Apple Silicon Macs since 0.9.5,
+or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
+
+Suite 0.9.5 (OFE-Raku 1.3.1, OFE-GUI 0.9.3, OFE-Go 0.9.2 and OFE-Plot
+1.2.1 as before) adds OFE-Raku for Apple Silicon Macs with macOS 15 or
+later: `brew install fitteia/ofe/onefite-rakupp` (see
+[macOS](#macos-homebrew)). Like the Debian package, it builds the fitting
+engine while it installs.
 
 Suite 0.9.4 (OFE-Raku 1.3.1; OFE-GUI 0.9.3, OFE-Go 0.9.2 and OFE-Plot
 1.2.1 as before) adds OFE-Raku as a Debian package for amd64 and arm64,
@@ -500,14 +507,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.9.4`).
+  release (for example `suite-0.9.5`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.4 v0.9.2 v0.9.3 v1.2.1 1.3.1
-git add Formula Casks && git commit -m "Formulas: suite-0.9.4" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.4 v0.9.2 v0.9.3 v1.2.1 1.3.1
+scripts/make-suite-release.sh suite-0.9.5 v0.9.2 v0.9.3 v1.2.1 1.3.1
+git add Formula Casks && git commit -m "Formulas: suite-0.9.5" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.9.5 v0.9.2 v0.9.3 v1.2.1 1.3.1
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
