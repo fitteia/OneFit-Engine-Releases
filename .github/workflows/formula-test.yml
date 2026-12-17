@@ -1,0 +1,53 @@
+name: Homebrew formula test
+
+# Installs Formula/onefite-rakupp.rb with Homebrew on Apple Silicon
+# (macOS 15) and runs its test: the engine build in post_install and a
+# real fit. Run it on a branch formula-test/NAME before a suite is
+# published: the formula's suite download does not exist yet, so the
+# test takes the same archive (same sha256) from the OFE-Raku release.
+# After the suite is published, run it by hand on main to test the
+# formula exactly as users get it.
+
+on:
+  push:
+    branches:
+      - 'formula-test/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  onefite-rakupp:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Formula in a local tap
+        run: |
+          formula=Formula/onefite-rakupp.rb
+          url=$(sed -n 's/^  url "\(.*\)"$/\1/p' "$formula")
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$formula")
+          asset=${url##*/}
+          if ! curl -sfIL -o /dev/null "$url"; then
+            url="https://github.com/fitteia/OneFit-Engine/releases/download/$version/$asset"
+            echo "The suite download is not published yet: testing with $url"
+          fi
+          brew tap-new --no-git ofetest/local
+          tap="$(brew --repository ofetest/local)"
+          sed "s|^  url \".*\"$|  url \"$url\"|" "$formula" > "$tap/Formula/onefite-rakupp.rb"
+          grep -n '^  url ' "$tap/Formula/onefite-rakupp.rb"
+
+      - name: brew install
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: brew install --formula ofetest/local/onefite-rakupp
+
+      - name: brew test
+        run: |
+          brew test ofetest/local/onefite-rakupp
+          onefite-rakupp --version
+          onefite-raku++ path --src
