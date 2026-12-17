@@ -62,6 +62,15 @@ platforms="linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64 windo
 go_files="onefite-go_${go_v//-/.}_amd64.deb onefite-go_${go_v//-/.}_arm64.deb onefite-go-$go_v-darwin-arm64.tar.gz onefite-go-$go_v-darwin-amd64.tar.gz"
 gui_files="onefite-go-gui_${gui_v//-/.}_amd64.deb onefite-go-gui_${gui_v//-/.}_arm64.deb onefite-go-gui-$gui_v-darwin-arm64.tar.gz onefite-go-gui-$gui_v-darwin-amd64.tar.gz onefite-gui-setup-$gui_v.exe ofe-gui-app-$gui_v.zip"
 raku_files="onefite-rakupp_${raku_version//-/.}_amd64.deb onefite-rakupp_${raku_version//-/.}_arm64.deb"
+raku_macos="onefite-rakupp-$raku_version-darwin-arm64.tar.gz"
+raku_install="Debian package or from source"
+raku_assets="$(gh release view "$raku_version" -R "$raku_repo" --json assets --jq '.assets[].name')"
+if printf '%s\n' "$raku_assets" | grep -Fxq "$raku_macos"; then
+  raku_files="$raku_files $raku_macos"
+  raku_install="Debian package, Apple Silicon macOS package, or from source"
+else
+  raku_macos=""
+fi
 plot_files=""
 for p in $platforms; do
   gui_files="$gui_files onefite-gui-$gui_v-$p.zip"
@@ -141,6 +150,9 @@ verify "$plot_repo" "$plot_tag" $plot_files
 for a in amd64 arm64; do
   verify -s "onefite-rakupp_$a.sha256" "$raku_repo" "$raku_version" "onefite-rakupp_${raku_version//-/.}_$a.deb"
 done
+if [ -n "$raku_macos" ]; then
+  verify -s "$raku_macos.sha256" "$raku_repo" "$raku_version" "$raku_macos"
+fi
 
 all="$go_files $gui_files $plot_files $raku_files"
 # shellcheck disable=SC2086
@@ -158,7 +170,7 @@ OneFit Engine suite **${suite#suite-}**${prerelease:+ (pre-release: for testing;
 | OFE-Go (\`onefite\`, the command line) | $go_v | on request: pj.sebastiao@gmail.com |
 | OFE-GUI (\`onefite-gui\`, in the browser) | $gui_v | on request: pj.sebastiao@gmail.com |
 | OFE-Plot (\`plot-go\`, the plots) | $plot_v | [OneFit-Engine-plot $plot_tag](https://github.com/$plot_repo/tree/$plot_tag) |
-| OFE-Raku (\`onefite-rakupp\`, the reference engine; Debian package or from source) | $raku_version | [OneFit-Engine $raku_version](https://github.com/$raku_repo/tree/$raku_version) |
+| OFE-Raku (\`onefite-rakupp\`, the reference engine; $raku_install) | $raku_version | [OneFit-Engine $raku_version](https://github.com/$raku_repo/tree/$raku_version) |
 
 The engine libraries the OFE-Go packages build on install (OneFit-Engine-C, OneFit-Engine-minuit, OneFit-Engine-ext-florence) are public; the packages carry their pinned sources.
 
@@ -184,8 +196,8 @@ set_formula() {
   ' "$file"
   echo "    $file: $version"
 }
-# Cask FILE ZIP VERSION: url, sha256 and version for this suite
-set_cask() {
+# Set url, sha256 and version for a single-archive formula or cask.
+set_single_archive() {
   file="$1" zip="$2" version="$3"
   SUITE_URL="https://github.com/$here_repo/releases/download/$suite/$zip" \
   SUITE_SHA="$(sha256 "$stage/$zip")" SUITE_VERSION="$version" perl -0pi -e '
@@ -198,7 +210,10 @@ set_cask() {
 if [ -z "$prerelease" ]; then
   set_formula Formula/onefite-go.rb onefite-go "$go_v"
   set_formula Formula/onefite-go-gui.rb onefite-go-gui "$gui_v"
-  set_cask Casks/ofe-gui.rb "ofe-gui-app-$gui_v.zip" "$gui_v"
+  set_single_archive Casks/ofe-gui.rb "ofe-gui-app-$gui_v.zip" "$gui_v"
+  if [ -n "$raku_macos" ]; then
+    set_single_archive Formula/onefite-rakupp.rb "$raku_macos" "$raku_version"
+  fi
 else
   echo "    pre-release: Formula/ and Casks/ left at the last final suite"
 fi

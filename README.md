@@ -300,6 +300,7 @@ GUI shows a card in its bottom-right corner when a newer suite is out, the
 | `onefite-go_VERSION_amd64.deb`, `_arm64.deb` | OFE-Go on Debian, Ubuntu, Raspberry Pi OS and WSL |
 | `onefite-go-gui_VERSION_amd64.deb`, `_arm64.deb` | OFE-GUI on the same systems |
 | `onefite-rakupp_VERSION_amd64.deb`, `_arm64.deb` | OFE-Raku, the reference engine, on Debian 13 and newer |
+| `onefite-rakupp-VERSION-darwin-arm64.tar.gz` | OFE-Raku on Apple Silicon with macOS 15 or later |
 | `onefite-go-VERSION-darwin-ARCH.tar.gz`, `onefite-go-gui-VERSION-darwin-ARCH.tar.gz` | macOS, installed by the Homebrew formulas in this repository |
 | `onefite-gui-setup-VERSION.exe` | Windows installer: OFE-GUI, OFE-Plot and, optionally, the whole suite in WSL |
 | `onefite-gui-VERSION-OS-ARCH.zip` | OFE-GUI on its own, for Linux, macOS and Windows |
@@ -365,6 +366,14 @@ then build the fitting engine on your Mac (Homebrew's `gcc` provides the
 Fortran compiler). Follow what `brew info fitteia/ofe/onefite-go` says
 about `OFE_PATH`, then check with `onefite doctor`. `brew upgrade` moves to
 the next suite release.
+
+To install OFE-Raku on Apple Silicon with macOS 15 or later, use the
+same tap:
+
+```sh
+brew install fitteia/ofe/onefite-rakupp
+brew test fitteia/ofe/onefite-rakupp
+```
 
 For a start icon in Applications, add the OFE-GUI app:
 
