@@ -23,9 +23,12 @@
 #     ofe-gui-app-V.zip (OFE-GUI.app, the macOS start icon)
 #   from fitteia/OneFit-Engine-plot (public)
 #     plot-go-V-OS-ARCH.zip (six)
+#   from fitteia/OneFit-Engine      (public; OFE-Raku, since 1.3.1)
+#     onefite-rakupp_V_amd64.deb, onefite-rakupp_V_arm64.deb
 # checks every file against the SHA-256 digest GitHub records for its
 # release asset (the zips also against their release's SHA256SUMS, the
-# installer against SHA256SUMS-setup.txt),
+# installer against SHA256SUMS-setup.txt, the OFE-Raku packages against
+# their onefite-rakupp_ARCH.sha256),
 # writes SHA256SUMS and the release notes, and sets Formula/*.rb and
 # Casks/ofe-gui.rb to this suite's archives (url, sha256, version). Commit
 # and push Formula/ and Casks/, then --publish creates the GitHub release
@@ -46,6 +49,7 @@ here_repo=fitteia/OneFit-Engine-Releases
 go_repo=fitteia/OneFit-Engine-go
 gui_repo=fitteia/OneFit-Engine-GUI
 plot_repo=fitteia/OneFit-Engine-plot
+raku_repo=fitteia/OneFit-Engine
 
 cd "$(dirname "$0")/.."
 stage="build/$suite"
@@ -57,6 +61,7 @@ platforms="linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64 windo
 # asset names: onefite-go_0.6.0.pre1_amd64.deb)
 go_files="onefite-go_${go_v//-/.}_amd64.deb onefite-go_${go_v//-/.}_arm64.deb onefite-go-$go_v-darwin-arm64.tar.gz onefite-go-$go_v-darwin-amd64.tar.gz"
 gui_files="onefite-go-gui_${gui_v//-/.}_amd64.deb onefite-go-gui_${gui_v//-/.}_arm64.deb onefite-go-gui-$gui_v-darwin-arm64.tar.gz onefite-go-gui-$gui_v-darwin-amd64.tar.gz onefite-gui-setup-$gui_v.exe ofe-gui-app-$gui_v.zip"
+raku_files="onefite-rakupp_${raku_version//-/.}_amd64.deb onefite-rakupp_${raku_version//-/.}_arm64.deb"
 plot_files=""
 for p in $platforms; do
   gui_files="$gui_files onefite-gui-$gui_v-$p.zip"
@@ -119,18 +124,25 @@ fetch "$gui_repo" "$gui_tag" $gui_files
 # shellcheck disable=SC2086
 fetch "$plot_repo" "$plot_tag" $plot_files
 # shellcheck disable=SC2086
+fetch "$raku_repo" "$raku_version" $raku_files
+# shellcheck disable=SC2086
 digests "$go_repo" "$go_tag" $go_files
 # shellcheck disable=SC2086
 digests "$gui_repo" "$gui_tag" $gui_files
 # shellcheck disable=SC2086
 digests "$plot_repo" "$plot_tag" $plot_files
 # shellcheck disable=SC2086
+digests "$raku_repo" "$raku_version" $raku_files
+# shellcheck disable=SC2086
 verify "$gui_repo" "$gui_tag" $(for p in $platforms; do echo "onefite-gui-$gui_v-$p.zip"; done)
 verify -s SHA256SUMS-setup.txt "$gui_repo" "$gui_tag" "onefite-gui-setup-$gui_v.exe"
 # shellcheck disable=SC2086
 verify "$plot_repo" "$plot_tag" $plot_files
+for a in amd64 arm64; do
+  verify -s "onefite-rakupp_$a.sha256" "$raku_repo" "$raku_version" "onefite-rakupp_${raku_version//-/.}_$a.deb"
+done
 
-all="$go_files $gui_files $plot_files"
+all="$go_files $gui_files $plot_files $raku_files"
 # shellcheck disable=SC2086
 (cd "$stage" && for f in $all; do printf '%s  %s\n' "$(sha256 "$f")" "$f"; done) > "$stage/SHA256SUMS"
 
@@ -146,7 +158,7 @@ OneFit Engine suite **${suite#suite-}**${prerelease:+ (pre-release: for testing;
 | OFE-Go (\`onefite\`, the command line) | $go_v | on request: pj.sebastiao@gmail.com |
 | OFE-GUI (\`onefite-gui\`, in the browser) | $gui_v | on request: pj.sebastiao@gmail.com |
 | OFE-Plot (\`plot-go\`, the plots) | $plot_v | [OneFit-Engine-plot $plot_tag](https://github.com/$plot_repo/tree/$plot_tag) |
-| OFE-Raku (the reference engine, installed from source) | $raku_version | [OneFit-Engine $raku_version](https://github.com/fitteia/OneFit-Engine/tree/$raku_version) |
+| OFE-Raku (\`onefite-rakupp\`, the reference engine; Debian package or from source) | $raku_version | [OneFit-Engine $raku_version](https://github.com/$raku_repo/tree/$raku_version) |
 
 The engine libraries the OFE-Go packages build on install (OneFit-Engine-C, OneFit-Engine-minuit, OneFit-Engine-ext-florence) are public; the packages carry their pinned sources.
 

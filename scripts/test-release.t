@@ -154,4 +154,40 @@ STUB
         'cask url set to this suite');
     like($cask, qr/depends_on formula: "fitteia\/ofe\/onefite-go-gui"/, 'cask still needs the GUI formula');
 }
+{
+    # verify, as make-suite-release.sh defines it, on an OFE-Raku package
+    # and its onefite-rakupp_ARCH.sha256 (a stub gh hands out that file)
+    my $source = read_file("$Bin/make-suite-release.sh");
+    my ($sha_fn) = $source =~ /^(sha256\(\) \{.*\n)/m or die 'sha256() not found';
+    my ($verify) = $source =~ /^(verify\(\) \{\n.*?\n\}\n)/ms or die 'verify() not found';
+    like($source, qr/verify -s "onefite-rakupp_\$a\.sha256" "\$raku_repo"/, 'OFE-Raku packages checked against their .sha256');
+    like($source, qr/^all="[^"]*\$raku_files"/m, 'OFE-Raku packages are suite files');
+    my $dir = tempdir('raku-XXXXXXXX', DIR => $root);
+    make_path("$dir/stage", "$dir/bin");
+    my $deb = 'onefite-rakupp_9.9.9_arm64.deb';
+    write_file("$dir/stage/$deb", "deb bytes\n");
+    write_file("$dir/bin/gh", <<'STUB');
+#!/usr/bin/env bash
+while [ $# -gt 0 ]; do [ "$1" = -O ] && cp "$SUMS" "$2"; shift; done
+STUB
+    chmod 0755, "$dir/bin/gh" or die "chmod: $!";
+    my ($code, $want) = run($dir, 'bash', '-c', $sha_fn . "sha256 stage/$deb");
+    chomp $want;
+    local $ENV{PATH} = "$dir/bin:$ENV{PATH}";
+    local $ENV{SUMS} = "$dir/sums";
+    my $script = "set -euo pipefail\nstage=stage\n" . $sha_fn . $verify
+        . "verify -s onefite-rakupp_arm64.sha256 fitteia/OneFit-Engine 9.9.9 $deb\n";
+    write_file("$dir/sums", "$want  $deb\n");
+    my $text;
+    ($code, $text) = run($dir, 'bash', '-c', $script);
+    is($code, 0, 'OFE-Raku package matches its .sha256') or diag $text;
+    like($text, qr/onefite-rakupp_arm64\.sha256 match/, '... and says so');
+    write_file("$dir/sums", ('0' x 64) . "  $deb\n");
+    ($code, $text) = run($dir, 'bash', '-c', $script);
+    isnt($code, 0, 'a changed OFE-Raku package is refused');
+    like($text, qr/does not match/, '... saying it does not match');
+    write_file("$dir/sums", "$want  onefite-rakupp_9.9.9_amd64.deb\n");
+    ($code, $text) = run($dir, 'bash', '-c', $script);
+    isnt($code, 0, 'a package missing from its .sha256 is refused');
+}
 done_testing();

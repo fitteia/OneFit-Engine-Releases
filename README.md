@@ -11,9 +11,18 @@ is the current suite.
 
 Videos (introduction, remote hosts, fits and batches):
 [OneFit-Engine-Videos](https://github.com/fitteia/OneFit-Engine-Videos).
-OFE-Raku, the reference engine, is installed from its own repository,
+OFE-Raku, the reference engine, comes as a Debian package in each suite
+since 0.9.4, or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
+
+Suite 0.9.4 (OFE-Raku 1.3.1; OFE-GUI 0.9.3, OFE-Go 0.9.2 and OFE-Plot
+1.2.1 as before) adds OFE-Raku as a Debian package for amd64 and arm64,
+`onefite-rakupp` (see [OFE-Raku on Linux](#ofe-raku-on-linux-debian-package)).
+OFE-Raku 1.3.0 and 1.3.1 changed its web service: it now listens on
+`127.0.0.1` (this machine only) unless asked for a public address with
+`--allow-public`, and an upgrade keeps the address and port of the
+service it replaces.
 
 Suite 0.9.3 (OFE-GUI 0.9.3, OFE-Go 0.9.2, OFE-Raku 1.2.2, OFE-Plot 1.2.1)
 limits each Inverse Laplace block to relaxation times within half a
@@ -290,6 +299,7 @@ GUI shows a card in its bottom-right corner when a newer suite is out, the
 | --- | --- |
 | `onefite-go_VERSION_amd64.deb`, `_arm64.deb` | OFE-Go on Debian, Ubuntu, Raspberry Pi OS and WSL |
 | `onefite-go-gui_VERSION_amd64.deb`, `_arm64.deb` | OFE-GUI on the same systems |
+| `onefite-rakupp_VERSION_amd64.deb`, `_arm64.deb` | OFE-Raku, the reference engine, on Debian 13 and newer |
 | `onefite-go-VERSION-darwin-ARCH.tar.gz`, `onefite-go-gui-VERSION-darwin-ARCH.tar.gz` | macOS, installed by the Homebrew formulas in this repository |
 | `onefite-gui-setup-VERSION.exe` | Windows installer: OFE-GUI, OFE-Plot and, optionally, the whole suite in WSL |
 | `onefite-gui-VERSION-OS-ARCH.zip` | OFE-GUI on its own, for Linux, macOS and Windows |
@@ -305,7 +315,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.8.5_arm64.deb ./onefite-go-gui_0.8.23_arm64.deb
+sudo apt install ./onefite-go_0.9.2_arm64.deb ./onefite-go-gui_0.9.3_arm64.deb
 onefite doctor
 ```
 
@@ -322,6 +332,25 @@ service is stopped (`sudo systemctl stop onefite-gui`): both use port 8143.
 On Windows, the installer below does this for you; by hand, install Debian
 or Ubuntu in WSL (`wsl --install -d Debian` in PowerShell) and use these
 packages inside it.
+
+## OFE-Raku on Linux (Debian package)
+
+OFE-Raku, the reference engine, comes as its own package, `onefite-rakupp`,
+built and tested on Debian 13 for amd64 and arm64:
+
+```sh
+sudo apt install ./onefite-rakupp_1.3.1_arm64.deb
+onefite-rakupp doctor
+```
+
+Like OFE-Go's, the package builds the fitting engine while it installs, in
+its own folder, `/opt/onefite-rakupp`. Its commands are `onefite-rakupp`
+and `onefite-raku++`, so it installs next to OFE-Go and OFE-GUI. Its web
+service, `onefite-rakupp.service`, listens on `127.0.0.1:8142`; its
+settings are in `/etc/default/onefite-rakupp`, which upgrades keep. An
+OFE-Raku installed from source also uses port 8142: on a machine that has
+both, change the port of one of them. Installing from source is described
+in [OneFit-Engine](https://github.com/fitteia/OneFit-Engine).
 
 ## macOS (Homebrew)
 
@@ -462,14 +491,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.8.23`).
+  release (for example `suite-0.9.4`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.3 v0.9.2 v0.9.3 v1.2.1 1.2.2
-git add Formula Casks && git commit -m "Formulas: suite-0.9.3" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.3 v0.9.2 v0.9.3 v1.2.1 1.2.2
+scripts/make-suite-release.sh suite-0.9.4 v0.9.2 v0.9.3 v1.2.1 1.3.1
+git add Formula Casks && git commit -m "Formulas: suite-0.9.4" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.9.4 v0.9.2 v0.9.3 v1.2.1 1.3.1
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
