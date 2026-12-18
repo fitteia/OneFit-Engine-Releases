@@ -51,3 +51,4 @@ jobs:
           brew test ofetest/local/onefite-rakupp
           onefite-rakupp --version
           onefite-raku++ path --src
+          ofepp path --src
