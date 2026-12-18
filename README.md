@@ -17,6 +17,11 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.12 includes OFE-GUI 0.9.12. Editing a value, bound, or Free/Fix
+setting in the Parameters table saves it to the selected single job's
+JSON when you commit the edit. The suite also includes OFE-Go 0.9.3,
+OFE-Plot 1.2.1, and OFE-Rakupp 1.3.2 (`ofepp`).
+
 Suite 0.9.11 includes OFE-GUI 0.9.11. In **Choose figure…**, turn on
 **Include subfolders** to see saved figures below the current folder,
 grouped by relative path. Click a folder heading to go there or choose
@@ -363,7 +368,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.11_arm64.deb
+sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.12_arm64.deb
 onefite doctor
 ```
 
@@ -547,14 +552,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.9.11`).
+  release (for example `suite-0.9.12`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.11 v0.9.3 v0.9.11 v1.2.1 1.3.2
-git add Formula Casks && git commit -m "Formulas: suite-0.9.11" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.11 v0.9.3 v0.9.11 v1.2.1 1.3.2
+scripts/make-suite-release.sh suite-0.9.12 v0.9.3 v0.9.12 v1.2.1 1.3.2
+git add Formula Casks && git commit -m "Formulas: suite-0.9.12" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.9.12 v0.9.3 v0.9.12 v1.2.1 1.3.2
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
