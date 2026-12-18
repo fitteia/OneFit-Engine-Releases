@@ -9,13 +9,14 @@ class OnefiteGo < Formula
   homepage "https://github.com/fitteia/OneFit-Engine-Releases"
   version "0.9.3"
   license "Artistic-2.0"
+  revision 1
 
   on_arm do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.9/onefite-go-0.9.3-darwin-arm64.tar.gz"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.10/onefite-go-0.9.3-darwin-arm64.tar.gz"
     sha256 "2a1fbc11fed75c2a49acaf7e80b5c11bdb6df3711ff020388c63376fe5cc1e5c"
   end
   on_intel do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.9/onefite-go-0.9.3-darwin-amd64.tar.gz"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.10/onefite-go-0.9.3-darwin-amd64.tar.gz"
     sha256 "0b6712ba0891a7d9915ab53ac7617fd1f96fc098ed83045feea0c26f0c83b3e4"
   end
 
@@ -43,7 +44,9 @@ class OnefiteGo < Formula
     # (share/onefite-go/engine-sources) and every licence (share/doc/onefite-go)
     prefix.install "bin", "share"
     bin.install_symlink "onefite" => "onefite-go"
+    bin.install_symlink "onefite" => "ofego"
     man1.install_symlink "onefite.1" => "onefite-go.1"
+    man1.install_symlink "onefite.1" => "ofego.1"
 
     # the 13 URW fonts plot-go uses, where it looks for them
     resource("urw-base35-fonts").stage do
@@ -82,10 +85,9 @@ class OnefiteGo < Formula
       onefite needs OFE_PATH set to the engine root the install built:
         export OFE_PATH="#{var}/onefite-go"
       Add that to your shell profile. Then check everything is in place:
-        onefite doctor
+        ofego doctor
 
-      bin/ has both "onefite" and "onefite-go"; use onefite-go if OFE-Raku's
-      onefite is also on your PATH.
+      Use "ofego" or "onefite-go" if OFE-Raku's "onefite" is also on your PATH.
 
       For the browser GUI: brew install fitteia/ofe/onefite-go-gui
       Videos: https://github.com/fitteia/OneFit-Engine-Videos
@@ -93,6 +95,6 @@ class OnefiteGo < Formula
   end
 
   test do
-    system bin/"onefite", "parse-function", "y(x,a,b)=a+b*x"
+    system bin/"ofego", "parse-function", "y(x,a,b)=a+b*x"
   end
 end
