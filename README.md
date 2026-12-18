@@ -17,6 +17,12 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.13 includes OFE-Rakupp 1.3.3 (`ofepp`) as a standalone
+native executable for Debian amd64 and arm64 and Apple Silicon macOS.
+The packages are built with the pinned [Fitteia Rakupp compiler fork](https://github.com/fitteia/rakupp/tree/865d71239970e586319433de315b11ead56f19ea).
+They include the Raku runtime and load embedded modules as needed.
+The suite also includes OFE-Go 0.9.3, OFE-GUI 0.9.12 and OFE-Plot 1.2.1.
+
 Suite 0.9.12 includes OFE-GUI 0.9.12. Editing a value, bound, or Free/Fix
 setting in the Parameters table saves it to the selected single job's
 JSON when you commit the edit. The suite also includes OFE-Go 0.9.3,
@@ -392,7 +398,7 @@ OFE-Raku, the reference engine, comes as its own package, `onefite-rakupp`,
 built and tested on Debian 13 for amd64 and arm64:
 
 ```sh
-sudo apt install ./onefite-rakupp_1.3.2_arm64.deb
+sudo apt install ./onefite-rakupp_1.3.3_arm64.deb
 onefite-rakupp doctor
 ```
 
@@ -557,9 +563,9 @@ keep their own licences; the NOTICE in each package has the details.
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.12 v0.9.3 v0.9.12 v1.2.1 1.3.2
-git add Formula Casks && git commit -m "Formulas: suite-0.9.12" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.12 v0.9.3 v0.9.12 v1.2.1 1.3.2
+scripts/make-suite-release.sh suite-0.9.13 v0.9.3 v0.9.12 v1.2.1 1.3.3
+git add Formula Casks && git commit -m "Formulas: suite-0.9.13" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.9.13 v0.9.3 v0.9.12 v1.2.1 1.3.3
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
