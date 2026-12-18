@@ -10,11 +10,11 @@ class OnefiteGoGui < Formula
   license "Artistic-2.0"
 
   on_arm do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.7/onefite-go-gui-0.9.7-darwin-arm64.tar.gz"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.8/onefite-go-gui-0.9.7-darwin-arm64.tar.gz"
     sha256 "c98e96093f10cb0f124331bc0d9d71ea97df89e34eb2cd5af17fc88b66ab1d79"
   end
   on_intel do
-    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.7/onefite-go-gui-0.9.7-darwin-amd64.tar.gz"
+    url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.8/onefite-go-gui-0.9.7-darwin-amd64.tar.gz"
     sha256 "af94fd5907621f88d58ee4b896677145f7c8a35e235fa4c24298010a327dd201"
   end
 
