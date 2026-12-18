@@ -17,6 +17,11 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.7 (OFE-GUI 0.9.7; OFE-Go 0.9.2, OFE-Raku 1.3.1 and OFE-Plot
+1.2.1 as before): **Save as…** can save one data block of a fit as a fit
+file of its own, with that block's data, parameters, results and graph
+settings (**Data blocks**, for a selected fit whose data have several).
+
 Suite 0.9.6 (OFE-GUI 0.9.6; OFE-Go 0.9.2, OFE-Raku 1.3.1 and OFE-Plot
 1.2.1 as before): with **Remove outliers** set, the fit notice says when a
 Hybrid or Global fit does not remove them (neither engine does in fits
@@ -329,7 +334,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.9.2_arm64.deb ./onefite-go-gui_0.9.6_arm64.deb
+sudo apt install ./onefite-go_0.9.2_arm64.deb ./onefite-go-gui_0.9.7_arm64.deb
 onefite doctor
 ```
 
@@ -513,14 +518,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.9.6`).
+  release (for example `suite-0.9.7`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.6 v0.9.2 v0.9.6 v1.2.1 1.3.1
-git add Formula Casks && git commit -m "Formulas: suite-0.9.6" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.6 v0.9.2 v0.9.6 v1.2.1 1.3.1
+scripts/make-suite-release.sh suite-0.9.7 v0.9.2 v0.9.7 v1.2.1 1.3.1
+git add Formula Casks && git commit -m "Formulas: suite-0.9.7" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.9.7 v0.9.2 v0.9.7 v1.2.1 1.3.1
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
