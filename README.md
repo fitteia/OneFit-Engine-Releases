@@ -17,6 +17,10 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.17 adds model syntax suggestions and bounds checking in OFE-GUI
+0.9.14. OFEpp 1.3.6 runs the CLI, GUI and web parity checks in one stream
+and checks that its web service uses a separate port on WSL 1.
+
 Suite 0.9.16 adds **Apply model to all jobs…** in OFE-GUI 0.9.13.
 The action saves a batch whose jobs share the selected model, starting
 values, limits and Free/Fix choices and retain their own data. Windows
