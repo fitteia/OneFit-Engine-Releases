@@ -17,6 +17,12 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.16 adds **Apply model to all jobs…** in OFE-GUI 0.9.13.
+The action saves a batch whose jobs share the selected model, starting
+values, limits and Free/Fix choices and retain their own data. Windows
+setup and updates of the full Debian WSL suite include OFEpp 1.3.5.
+OFE-GUI also updates installed OFEpp packages on Debian and Homebrew.
+
 Suite 0.9.15 includes OFE-Rakupp 1.3.5 (`ofepp`). Shared parity fits
 run concurrently and report each engine's elapsed time on one line.
 The bundled C engine keeps the parent process's function pointer table
@@ -380,7 +386,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.12_arm64.deb
+sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.13_arm64.deb
 onefite doctor
 ```
 
@@ -486,9 +492,9 @@ unknown publisher (the installer is not signed yet): **More info**, then
     the install then goes on at the next sign-in.
   - It installs Debian if it is missing. Debian asks once for a user name and
     password; `ofe` is a good name.
-  - It installs this release's OFE-Go and OFE-GUI packages there. They are
-    checked against `SHA256SUMS`, and OFE-Go builds the engine, which takes a
-    few minutes.
+  - It installs the suite's OFE-Go, OFE-GUI and OFEpp packages in Debian 13
+    or later. It checks them against `SHA256SUMS` before APT installs them.
+    OFE-Go and OFEpp build their fitting libraries on install.
   - A page asks for the GUI's settings, such as the embedded terminal (on by
     default), the port and an Ollama model. It writes only what you change
     there.
@@ -508,16 +514,17 @@ in WSL.
 From suite 0.6.0 on, OFE-GUI shows a card in its bottom-right corner when a
 newer suite is published here, with what to type:
 
-- Linux and WSL (the `.deb` packages): `sudo /opt/onefite-go/bin/onefite
-  update` (or `sudo /opt/onefite-go/bin/onefite-gui -update`; the full path
-  because sudo's `PATH` may leave `/usr/local/bin` out). It installs the new OFE-Go and OFE-GUI packages
-  together, checked against `SHA256SUMS`, keeping your
-  `/etc/default/onefite-gui`.
+- Linux and WSL (the `.deb` packages): `sudo /opt/onefite-go/bin/onefite-gui -update`
+  checks and updates the installed OFE-Go, OFE-GUI and OFEpp packages.
+  A Windows-managed WSL install also adds OFEpp if it is missing. APT keeps
+  edited configuration files.
 - Windows: **Update now** in OFE-GUI's About box (click the logo) runs the new
   installer, which also updates the suite in WSL. From suite 0.6.2 on the
   GUI in WSL (Start menu > **OFE-GUI (WSL)**) has it too.
 - macOS: `brew update && brew upgrade onefite-go onefite-go-gui` (and
-  `brew upgrade --cask ofe-gui` if you have the app).
+  `brew upgrade --cask ofe-gui` if you have the app). Add `onefite-rakupp`
+  to the formula upgrade command if it is installed. OFE-GUI's update
+  command includes it automatically.
 
 `onefite update --check` only says whether there is one. `--pre`
 (`-update-pre` for the GUI, or `OFE_UPDATE_CHANNEL=pre`) includes the
@@ -569,9 +576,9 @@ keep their own licences; the NOTICE in each package has the details.
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.15 v0.9.3 v0.9.12 v1.2.1 1.3.5
+scripts/make-suite-release.sh suite-0.9.16 v0.9.3 v0.9.13 v1.2.1 1.3.5
 git add Formula Casks && git commit -m "Formulas: suite-0.9.15" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.15 v0.9.3 v0.9.12 v1.2.1 1.3.5
+scripts/make-suite-release.sh --publish suite-0.9.16 v0.9.3 v0.9.13 v1.2.1 1.3.5
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
