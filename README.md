@@ -17,6 +17,10 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.18 adds a **Fitting engine** selector to OFE-GUI 0.9.15.
+Choose an installed OFE-Go, OFEpp or OFE-Raku engine, or enter a custom
+executable. OFEpp 1.3.7 adds a standalone linear fit check to `ofepp test`.
+
 Suite 0.9.17 adds model syntax suggestions and bounds checking in OFE-GUI
 0.9.14. OFEpp 1.3.6 runs the CLI, GUI and web parity checks in one stream
 and checks that its web service uses a separate port on WSL 1.
@@ -390,7 +394,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.13_arm64.deb
+sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.15_arm64.deb
 onefite doctor
 ```
 
@@ -414,7 +418,7 @@ OFE-Raku, the reference engine, comes as its own package, `onefite-rakupp`,
 built and tested on Debian 13 for amd64 and arm64:
 
 ```sh
-sudo apt install ./onefite-rakupp_1.3.5_arm64.deb
+sudo apt install ./onefite-rakupp_1.3.7_arm64.deb
 onefite-rakupp doctor
 ```
 
