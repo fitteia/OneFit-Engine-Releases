@@ -9,6 +9,8 @@ browser interface) and **OFE-Plot** (`plot-go`, the plots). Every
 the versions it holds; the [latest one](https://github.com/fitteia/OneFit-Engine-Releases/releases/latest)
 is the current suite.
 
+Created and maintained by Pedro Sebastião, with development assistance from Claude and Codex.
+
 Videos (introduction, remote hosts, fits and batches):
 [OneFit-Engine-Videos](https://github.com/fitteia/OneFit-Engine-Videos).
 OFE-Raku, the reference engine, comes as a Debian package in each suite
