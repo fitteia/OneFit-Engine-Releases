@@ -10,6 +10,7 @@ the versions it holds; the [latest one](https://github.com/fitteia/OneFit-Engine
 is the current suite.
 
 Created and maintained by Pedro Sebastião, with development assistance from Claude and Codex.
+The earliest documented assistance dates to 16 August 2026 for Claude and 21 August 2026 for Codex.
 
 Videos (introduction, remote hosts, fits and batches):
 [OneFit-Engine-Videos](https://github.com/fitteia/OneFit-Engine-Videos).
