@@ -2,12 +2,62 @@
 
 # OneFit Engine releases
 
-Ready-to-install builds of the OneFit Engine suite: **OFE-Go** (`onefite`,
-the non-linear fitting command line), **OFE-GUI** (`onefite-gui`, its
-browser interface) and **plot-go** (the plots). Every
-[release](https://github.com/fitteia/OneFit-Engine-Releases/releases) names
-the versions it holds; the [latest one](https://github.com/fitteia/OneFit-Engine-Releases/releases/latest)
-is the current suite.
+**OneFit Engine (OFE)** is a scientific software suite for fitting user-defined
+analytical models and systems of ordinary differential equations to experimental
+data. It supports three fitting modes:
+
+- **Individual** fits estimate a separate set of parameters for each dataset.
+- **Global** fits estimate one set of parameters shared across datasets.
+- **Hybrid** fits let you choose which parameters are shared and which vary by dataset.
+
+**NMR and magnetic relaxation.** OFE includes dedicated models for nuclear
+magnetic resonance (NMR) relaxation and nuclear magnetic relaxation dispersion
+(NMRD), and it can read Stelar data formats. For example, a hybrid fit can
+estimate shared rate constants from several NMR relaxation traces while allowing
+each trace to have its own initial magnetization.
+
+**Differential-equation models.** OFE’s built-in `NODE1` solver integrates
+coupled ordinary differential equations during a fit. Applications include
+reaction kinetics, coupled magnetic relaxation, and the COVID-19 modelling
+carried out with Fitteia.
+
+**Browser and command-line workflows.** OFE-GUI provides a browser interface
+for defining models, setting parameter bounds, running fits, and inspecting
+plots and results. It can use a local or remote fitting engine. Saved fits can
+be reopened in the browser, rerun from the command line, or grouped into batches
+that run independent jobs concurrently.
+
+**AI-assisted workflows.** The optional natural-language pane turns a
+researcher’s request into a structured fit or plot proposal for review and
+confirmation. The embedded terminal can launch a configured AI assistant. Jobs
+submitted through the assistant or API appear in the same history as jobs
+started in the browser.
+
+**OFE-Go**, **OFEpp**, and **OFE-Raku** provide command-line fitting engines.
+**OFE-Plot** renders the Grace plots produced by the suite. Each release lists
+the component versions and installation options.
+[Download the latest suite release](https://github.com/fitteia/OneFit-Engine-Releases/releases/latest)
+
+Created and maintained by Pedro Sebastião, with development assistance from Claude and Codex.
+The earliest documented assistance dates to 16 August 2026 for Claude and 21 August 2026 for Codex.
+
+## Related software
+
+**DynaFit** and **COPASI** provide workflows for fitting dynamic models. Moving
+a fit between modelling environments typically involves translating the model,
+mapping measured columns to model outputs, and configuring parameter sharing
+across experiments. **Fityk**, **OriginPro**, and **Igor Pro** offer interactive
+curve fitting. For coupled ODE models, the setup depends on how each tool connects
+numerical integration to fitting.
+
+**SciPy** and **MATLAB** let researchers choose from a wide range of solvers and
+optimizers. In a custom scripted workflow, the researcher typically connects
+the solver to the optimizer, maps shared and dataset-specific parameters,
+combines residuals, and handles saved configurations and batch execution. AI can
+help write that code. OFE supplies these steps within its fitting workflow,
+including review of structured AI proposals and a shared job history.
+
+## Videos and release history
 
 Videos (introduction, remote hosts, fits and batches):
 [OneFit-Engine-Videos](https://github.com/fitteia/OneFit-Engine-Videos).
