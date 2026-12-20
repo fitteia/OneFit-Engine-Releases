@@ -67,6 +67,12 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.19 adds dockable Model, Data, and JSON editors in OFE-GUI 0.9.16.
+The panes can follow the selected job or stay pinned to a reference job.
+Save and switch named workspace layouts in Settings independently of fits
+and batches. OFE-Go 0.9.4 and OFEpp 1.3.8 can run `test parity` against
+each other without an OFE-Raku installation.
+
 Suite 0.9.18 adds a **Fitting engine** selector to OFE-GUI 0.9.15.
 Choose an installed OFE-Go, OFEpp or OFE-Raku engine, or enter a custom
 executable. OFEpp 1.3.7 adds a standalone linear fit check to `ofepp test`.

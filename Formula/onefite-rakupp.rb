@@ -3,9 +3,9 @@ require "shellwords"
 class OnefiteRakupp < Formula
   desc "OneFit-Engine Raku command compiled with Rakupp"
   homepage "https://github.com/fitteia/OneFit-Engine"
-  url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.18/onefite-rakupp-1.3.7-darwin-arm64.tar.gz"
-  sha256 "c1a0a524e44ef7192a78d0b577bcf1b1dd3552a3b53b3f00945f0cd0e362eca5"
-  version "1.3.7"
+  url "https://github.com/fitteia/OneFit-Engine-Releases/releases/download/suite-0.9.19/onefite-rakupp-1.3.8-darwin-arm64.tar.gz"
+  sha256 "f6fe9d3a84e9a7017113edb3ff3465f5bb79a2a020c801edd88d05f31c637a65"
+  version "1.3.8"
   license "Artistic-2.0"
 
   depends_on arch: :arm64
