@@ -74,7 +74,9 @@ on several lines, starting values such as `.5`, reversed limits). OFE-Go
 0.9.5 and OFEpp 1.3.9 complete the built-in `|1exp|` model, whose formula
 lacked a closing parenthesis, and OFEpp now also reads `.5`. `onefite update`
 covers an installed OFEpp package. Windows setup leaves OFEpp out on a WSL
-Debian older than 13, which cannot run it, and installs the rest.
+Debian older than 13, which cannot run it, and installs the rest. On native
+Windows, two OFE-GUI windows no longer overwrite each other's fit history,
+and files moved aside for a new fit are all kept.
 
 Suite 0.9.19 adds dockable Model, Data, and JSON editors in OFE-GUI 0.9.16.
 The panes can follow the selected job or stay pinned to a reference job.
