@@ -67,6 +67,15 @@ or is installed from source from its own repository,
 [OneFit-Engine](https://github.com/fitteia/OneFit-Engine); each release
 names the OFE-Raku version it goes with.
 
+Suite 0.9.20 corrects OFE-GUI 0.9.20's Workspace editors: the parameter
+table, the files on disk and the open panes stay in step, unsaved edits are
+kept and named, and Fit no longer refuses models the engines accept (a model
+on several lines, starting values such as `.5`, reversed limits). OFE-Go
+0.9.5 and OFEpp 1.3.9 complete the built-in `|1exp|` model, whose formula
+lacked a closing parenthesis, and OFEpp now also reads `.5`. `onefite update`
+covers an installed OFEpp package. Windows setup leaves OFEpp out on a WSL
+Debian older than 13, which cannot run it, and installs the rest.
+
 Suite 0.9.19 adds dockable Model, Data, and JSON editors in OFE-GUI 0.9.16.
 The panes can follow the selected job or stay pinned to a reference job.
 Save and switch named workspace layouts in Settings independently of fits
@@ -450,7 +459,7 @@ Download the two `.deb` files for your machine (`dpkg --print-architecture`
 says which), then:
 
 ```sh
-sudo apt install ./onefite-go_0.9.3_arm64.deb ./onefite-go-gui_0.9.15_arm64.deb
+sudo apt install ./onefite-go_0.9.5_arm64.deb ./onefite-go-gui_0.9.20_arm64.deb
 onefite doctor
 ```
 
@@ -474,7 +483,7 @@ OFE-Raku, the reference engine, comes as its own package, `onefite-rakupp`,
 built and tested on Debian 13 for amd64 and arm64:
 
 ```sh
-sudo apt install ./onefite-rakupp_1.3.7_arm64.deb
+sudo apt install ./onefite-rakupp_1.3.9_arm64.deb
 onefite-rakupp doctor
 ```
 
@@ -635,14 +644,14 @@ keep their own licences; the NOTICE in each package has the details.
   [OneFit-Engine-ext-florence](https://github.com/fitteia/OneFit-Engine-ext-florence), public.
 - **OFE-Go and OFE-GUI: the complete source of every release published here
   is available on request.** Write to pj.sebastiao@gmail.com, naming the
-  release (for example `suite-0.9.12`).
+  release (for example `suite-0.9.20`).
 
 ## Making a release (maintainers)
 
 ```sh
-scripts/make-suite-release.sh suite-0.9.16 v0.9.3 v0.9.13 v1.2.1 1.3.5
-git add Formula Casks && git commit -m "Formulas: suite-0.9.15" && git push origin main
-scripts/make-suite-release.sh --publish suite-0.9.16 v0.9.3 v0.9.13 v1.2.1 1.3.5
+scripts/make-suite-release.sh suite-0.9.20 v0.9.5 v0.9.20 v1.2.1 1.3.9
+git add Formula Casks && git commit -m "Formulas: suite-0.9.20" && git push origin main
+scripts/make-suite-release.sh --publish suite-0.9.20 v0.9.5 v0.9.20 v1.2.1 1.3.9
 ```
 
 The arguments are the suite tag, then the OFE-Go, OFE-GUI, OFE-Plot and
