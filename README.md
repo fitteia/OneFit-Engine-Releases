@@ -650,6 +650,9 @@ keep their own licences; the NOTICE in each package has the details.
 
 ## Making a release (maintainers)
 
+The whole path, from the components' tags to this repository, is in
+[RELEASING.md](RELEASING.md); this is its last step.
+
 ```sh
 scripts/make-suite-release.sh suite-0.9.20 v0.9.5 v0.9.20 v1.2.1 1.3.9
 git add Formula Casks && git commit -m "Formulas: suite-0.9.20" && git push origin main
