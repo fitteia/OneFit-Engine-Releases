@@ -2,10 +2,14 @@
 
 The whole path, from changes on `unstable` to a published suite. Each
 component's own steps live in its repository; this file is the order they
-go in. GitHub Actions do not run for the private repositories (OFE-Go,
-OFE-GUI): their releases are built and published from a maintainer's
-machine. The public repositories (OFE-Plot, OFE-C, OFE-Raku, this one) keep
-their workflows.
+go in.
+
+**A release never uses GitHub Actions (CI).** Every test is run, and every
+file is built, checked and uploaded, from a maintainer's machine and the
+test hosts (Debian VMs, a Mac, a Windows machine). In every repository the
+workflows only start by hand (Actions → Run workflow). A push or a tag
+starts none of them, and a release never waits for one or counts on its
+result.
 
 ## Numbers
 
@@ -58,8 +62,11 @@ In each component: fast-forward `main` to `unstable`; push `main` and
 
 In this order, each annotated, on `main`, pushed before the next one:
 
-1. **OFE-Plot** `vA.B.C`: its release workflow builds and attaches the
-   binaries.
+1. **OFE-Plot** `vA.B.C`: on a clean checkout of the tag,
+   `go test ./...`, `VERSION=A.B.C scripts/build-release.sh` (every
+   platform into `dist/`), then
+   `gh release create vA.B.C dist/* --verify-tag --generate-notes`
+   (add `--prerelease` for a tag with a `-`).
 2. **OFE-C** `vA.B.C`. Then pin it where the engines read it: OFE-Go
    `scripts/pin-engine.sh onefite-c-code vA.B.C` (`engine-sources.txt`) and
    OFE-Raku `packaging/rakupp/sources.lock`. A new OFE-Plot is pinned in
@@ -68,13 +75,25 @@ In this order, each annotated, on `main`, pushed before the next one:
    through steps 1-2 before the tags below.
 3. **OFE-Raku** `A.B.C`. Create its release page at once:
    `gh release create A.B.C -R fitteia/OneFit-Engine --verify-tag --latest`
-   with notes; its workflow then attaches the OFE-Rakupp `.deb` packages
-   (arm64, amd64) and their `.sha256` files.
+   with notes. Then build and attach the OFE-Rakupp files by hand, on a
+   clean checkout of the tag:
+   - each `.deb` on Debian 13 in the `ofe-rakupp-builder` image
+     (`docker build --target builder --tag ofe-rakupp-builder
+     packaging/rakupp`, then `packaging/rakupp/build.sh` in it with
+     `OFE_RAKUPP_RELEASE=A.B.C`), once on arm64 and once on amd64. Then
+     `sha256sum onefite-rakupp_*.deb > onefite-rakupp_ARCH.sha256` for each;
+   - test a clean install and an upgrade offline, in a container with no
+     network (the `package-test` target of the same Dockerfile);
+   - the Apple Silicon archive on the Mac:
+     `packaging/rakupp/build-macos.sh SOURCE A.B.C OUTDIR`;
+   - `gh release upload A.B.C` with the `.deb`, `.tar.gz` and `.sha256`
+     files.
 4. **OFE-Go** `vA.B.C`, then
    `scripts/release-local.sh vA.B.C --dry-run` and
-   `scripts/release-local.sh vA.B.C`: the CI checks on a clean clone of the
-   tag, both `.deb`, the macOS archives and the source package, built with
-   the current Go, published as the tag's GitHub release.
+   `scripts/release-local.sh vA.B.C`: the same checks as `ci.yml`, on a
+   clean clone of the tag, both `.deb`, the macOS archives and the source
+   package, built with the current Go, published as the tag's GitHub
+   release.
 5. **OFE-GUI** `vA.B.C`, then the same `scripts/release-local.sh` (with
    `WIN_HOST` set to a Windows machine with Go, Git for Windows and Inno
    Setup 6): also the six binaries and zips, the Mac app and the Windows
@@ -105,10 +124,13 @@ yet. The README's "Version X" paragraph is written by hand first.
    The files go to `build/suite-X.Y.Z/`, each checked against the digest
    GitHub records for it; `Formula/` and `Casks/` point at the new
    archives.
-3. Test the formulas on macOS before anyone can install them: push a
-   branch `formula-test/suite-X.Y.Z`; the "Homebrew formula test" workflow
-   installs the OFE-Rakupp formula and runs a real fit. The OFE-Go and
-   OFE-GUI formulas are tested with `brew install` on a Mac.
+3. Test the formulas on the Mac before anyone can install them. Their
+   suite downloads do not exist yet, so copy each formula into a local
+   tap (`brew tap-new --no-git ofetest/local`) with its `url` changed to
+   the same file (same sha256) on its component release, then
+   `brew install --formula ofetest/local/NAME`, `brew test`, and a real
+   fit with each engine. Remove the tap afterwards
+   (`brew untap ofetest/local`).
 4. Commit `Formula` and `Casks` on `main` and push. Publish right after:
 
    ```sh
