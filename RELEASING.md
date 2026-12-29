@@ -4,12 +4,15 @@ The whole path, from changes on `unstable` to a published suite. Each
 component's own steps live in its repository; this file is the order they
 go in.
 
-**A release never uses GitHub Actions (CI).** Every test is run, and every
-file is built, checked and uploaded, from a maintainer's machine and the
-test hosts (Debian VMs, a Mac, a Windows machine). In every repository the
-workflows only start by hand (Actions → Run workflow). A push or a tag
-starts none of them, and a release never waits for one or counts on its
-result.
+**GitHub Actions:** the private repositories (OFE-Go, OFE-GUI, the private
+tap) never use them: every test runs, and every file is built, checked and
+uploaded, from a maintainer's machine and the test hosts (Debian VMs, a
+Mac, a Windows machine). The public repositories (OFE-C, OFE-Raku,
+OFE-Plot, this one) have free Actions: their `ci.yml` tests run on every
+push, and their release workflows start only by hand (Actions → Run
+workflow, on the tag). A workflow's files are checked before they are
+published, and the tests a release needs are also run locally and on the
+test hosts; each workflow step below has a by-hand alternative.
 
 ## Numbers
 
@@ -62,10 +65,10 @@ In each component: fast-forward `main` to `unstable`; push `main` and
 
 In this order, each annotated, on `main`, pushed before the next one:
 
-1. **OFE-Plot** `vA.B.C`: on a clean checkout of the tag,
-   `go test ./...`, `VERSION=A.B.C scripts/build-release.sh` (every
-   platform into `dist/`), then
-   `gh release create vA.B.C dist/* --verify-tag --generate-notes`
+1. **OFE-Plot** `vA.B.C`: run its Release workflow by hand on the tag, or
+   on a clean checkout of the tag: `go test ./...`,
+   `VERSION=A.B.C scripts/build-release.sh` (every platform into `dist/`),
+   then `gh release create vA.B.C dist/* --verify-tag --generate-notes`
    (add `--prerelease` for a tag with a `-`).
 2. **OFE-C** `vA.B.C`. Then pin it where the engines read it: OFE-Go
    `scripts/pin-engine.sh onefite-c-code vA.B.C` (`engine-sources.txt`) and
@@ -75,8 +78,12 @@ In this order, each annotated, on `main`, pushed before the next one:
    through steps 1-2 before the tags below.
 3. **OFE-Raku** `A.B.C`. Create its release page at once:
    `gh release create A.B.C -R fitteia/OneFit-Engine --verify-tag --latest`
-   with notes. Then build and attach the OFE-Rakupp files by hand, on a
-   clean checkout of the tag:
+   with notes. Then run its "OFE-Rakupp packages" workflow by hand on the
+   tag: it builds both `.deb` (arm64, amd64), tests a clean install and an
+   upgrade offline, builds the Apple Silicon archive, runs the parity
+   suite on a Mac and attaches the `.deb`, `.tar.gz` and `.sha256` files.
+   Check them against a local build. By hand instead, on a clean checkout
+   of the tag:
    - each `.deb` on Debian 13 in the `ofe-rakupp-builder` image
      (`docker build --target builder --tag ofe-rakupp-builder
      packaging/rakupp`, then `packaging/rakupp/build.sh` in it with
@@ -130,7 +137,9 @@ yet. The README's "Version X" paragraph is written by hand first.
    the same file (same sha256) on its component release, then
    `brew install --formula ofetest/local/NAME`, `brew test`, and a real
    fit with each engine. Remove the tap afterwards
-   (`brew untap ofetest/local`).
+   (`brew untap ofetest/local`). The "Homebrew formula test" workflow,
+   run by hand, does the same for the OFE-Rakupp formula on a GitHub
+   Mac.
 4. Commit `Formula` and `Casks` on `main` and push. Publish right after:
 
    ```sh

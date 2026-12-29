@@ -5,10 +5,9 @@ name: Homebrew formula test
 # real fit. Before a suite is published the formula's suite download
 # does not exist yet, so the test takes the same archive (same sha256)
 # from the OFE-Raku release. RELEASING.md step 5.3 does the same on a
-# Mac by hand; that, not this workflow, is the release check.
+# Mac by hand.
 
-# Started by hand only (Actions -> Run workflow): GitHub Actions are
-# not used for tests or releases (RELEASING.md in OneFit-Engine-Releases).
+# Started by hand only (Actions -> Run workflow), see RELEASING.md.
 on:
   workflow_dispatch:
 
